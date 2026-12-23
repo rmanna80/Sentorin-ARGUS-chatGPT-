@@ -1,0 +1,46 @@
+name: Windows offline package
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build
+      - run: git diff --exit-code Argus.html
+      - run: npm test
+      - run: python -m pip install -r requirements.lock -r tests/requirements.txt
+      - run: python -m pytest -q
+      - run: python check_face.py
+      - run: python -m playwright install chromium
+      - run: python check.py
+      - run: python windows_build.py
+      - run: |
+          Expand-Archive -Path dist/ARGUS-0.2-Windows-x64.zip -DestinationPath unpacked
+          Set-Location unpacked/ARGUS
+          .\runtime\python.exe -B -c "import app, webrtcvad, vosk, cv2, mediapipe; app.recognizer()"
+          if ($LASTEXITCODE) { exit 1 }
+          .\runtime\python.exe -B check_face.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ARGUS-Windows-x64
+          path: dist/*.zip
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: g++ -std=c++17 -Wall -Werror tests/packet.cpp -o /tmp/packet && /tmp/packet > /tmp/output
+      - run: python -m pip install platformio==6.1.18
+      - run: pio run -d firmware

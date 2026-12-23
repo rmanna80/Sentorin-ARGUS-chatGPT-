@@ -11,3 +11,5 @@ dist/
 *.spec
 screen.png
 .env
+.pio/
+.pio-env/

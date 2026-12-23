@@ -1,0 +1,6 @@
+vosk==0.3.45
+tqdm==4.67.1
+requests==2.32.5
+urllib3==2.5.0
+charset-normalizer==3.4.4
+certifi==2025.11.12

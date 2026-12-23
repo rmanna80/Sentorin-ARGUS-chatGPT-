@@ -1,4 +1,5 @@
 """Check one image from Matplotlib's bundled sample data. No camera needed."""
+
 from pathlib import Path
 import matplotlib
 import mediapipe as mp

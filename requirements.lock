@@ -106,3 +106,4 @@ webrtcvad-wheels==2.0.14
     # via -r requirements.txt
 websockets==15.0.1
     # via -r requirements.txt
+colorama==0.4.6; sys_platform == "win32"
