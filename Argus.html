@@ -1,0 +1,1691 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARGUS · Session studio</title><style>:root{color-scheme:dark;--bg:#09121f;--surface:#111f30;--edge:#283c51;--dim:#a4b6cb;--ink:#edf4fc;--mint:#6ae4cb;--sub:#17293c;--warn:#ffc782}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#0d1828;border-bottom:1px solid var(--edge)}
+.wrap{width:min(1160px,93%);margin:auto}main{padding-bottom:36px}
+.bar,.brand,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{min-height:72px;gap:40px}.brand{font-size:20px;font-weight:750;letter-spacing:4px}.brand svg{width:37px}
+#status{margin-left:auto;font-size:13px;color:var(--mint);font-weight:600}#status:before{content:'●';margin-right:8px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--sub);border:1px solid #395069;border-radius:8px;padding:9px 14px;min-width:0;max-width:100%}
+button,select,label:has(input[type=checkbox]){cursor:pointer}button{font-weight:600;font-size:14px}button:hover:not(:disabled){background:#25405a;border-color:var(--mint)}button:disabled{opacity:.5;cursor:default}
+nav button{background:none;border-color:transparent;color:var(--dim)}nav .active,#events .active{background:#17323e;color:var(--mint)}
+input,textarea{background:var(--bg);cursor:text}input[type=checkbox],input[type=range],progress{accent-color:var(--mint);cursor:pointer}input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.primary,.primary:hover:not(:disabled){background:var(--mint);color:#072128;border-color:var(--mint)}.primary:hover:not(:disabled){filter:brightness(1.12)}.danger{background:#381f2d;color:#ffb3b3;border-color:#89434d}
+:focus-visible{outline:3px solid var(--warn);outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.035em;line-height:1.14}h1{font-size:34px;margin-top:5px}h2{font-size:23px}h3{font-size:17px}p,footer,.tile>span:last-child{color:var(--dim)}p{margin:12px 0}small,.tag,th{font:600 11px/1.5 "Consolas",monospace;letter-spacing:1.3px;color:var(--mint)}
+.heading{margin:30px 0 21px}.spread{justify-content:space-between}.hero,article,.tile,dialog{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:22px;min-width:0;color:var(--ink)}
+.hero{display:flex;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 88% 30%,#14434c55,transparent 60%),linear-gradient(107deg,#132a40,#102235);position:relative;padding:30px 7% 30px 36px;overflow:hidden;border-color:#2c485b}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(#80adca10 1px,transparent 1px),linear-gradient(90deg,#80adca10 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent 40%,black);pointer-events:none}
+.hero h2{font-size:clamp(30px,3.3vw,45px);margin-top:14px}.hero p{max-width:515px;font-size:16px;margin-bottom:23px;color:#bed0df}.hero button{padding:11px 20px}
+#dial{width:222px;flex-shrink:0;position:relative;z-index:1}#dial svg{display:block;width:100%}.grid3,.cols,.consolegrid,.reviewgrid{display:grid;gap:16px;margin:18px 0;grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:1fr 1fr}
+.tile{display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:6px;font-weight:400}.tile strong{font-size:18px}.icon{color:var(--mint);margin-bottom:6px}.icon svg{width:28px;height:28px}footer{font-size:13px;margin-top:22px}
+article+article{margin-top:16px}.cols article,.consolegrid article,.reviewgrid article{margin:0}label{display:block;margin:14px 0}label input:not([type=checkbox]),label select{margin-left:8px}
+#alert,#deviceWarning:not(:empty){background:#382e21;color:var(--warn);padding:12px;border-radius:8px;margin-top:12px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:3}.toolbar .danger{margin-left:auto}
+.consolegrid{grid-template-columns:minmax(320px,2fr) minmax(0,3fr);margin-top:6px}#prompt{min-height:430px}#task{font-size:clamp(23px,2.4vw,35px);margin-top:24px}#time{font:600 28px Consolas,monospace}progress{width:100%;height:6px}
+video{width:100%;max-height:188px;margin-top:10px;border-radius:10px}#choices button{font-size:16px}
+.graph{display:grid;grid-template-columns:155px minmax(0,1fr);align-items:center;border-top:1px solid var(--edge);padding:6px 0;gap:10px;line-height:1.3}.graph:first-child{margin-top:10px}.graph b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.graph span{font-size:12px;color:var(--dim)}canvas{width:100%;height:58px;display:block}
+#liveCharts .graph:nth-child(n+5){display:none}
+#weak{font-size:13px;color:var(--dim);margin-top:12px}.focus #liveCharts,.focus #deviceWarning,.focus #weak{display:none}.focus .consolegrid{grid-template-columns:1fr}.focus #prompt{text-align:center}.focus #task{font-size:clamp(30px,5vw,65px)}.focus #choices{justify-content:center}
+#editor{margin:16px 0}.edit{border-left:3px solid #477087;border-radius:10px;padding:14px 18px}.edit input,.edit select{padding:7px}.edit label,.row label{margin:3px 0}.edit .prompt{flex:1;min-width:190px}.edit input[type=number]{width:84px}
+.reviewgrid{grid-template-columns:250px minmax(0,1fr)}#events button{display:block;width:100%;text-align:left;background:transparent;border-color:transparent;margin-top:6px}#events button.active{border-color:var(--mint)}
+#tools input{flex:1;min-width:130px}#channels{font-size:13px}#channels label{margin:0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px 8px;border-bottom:1px solid var(--edge);text-align:left}th{text-transform:uppercase}summary{cursor:pointer;color:var(--mint)}details{margin:10px 0}pre{white-space:pre-wrap;word-break:break-word;color:var(--dim)}
+dialog{width:min(490px,94%)}dialog::backdrop{background:#050912cc}#fields{margin:18px 0}
+body.contrast{--dim:#fff;--edge:#ccc;--ink:#fff;--surface:#000;--bg:#000;--sub:#111}.contrast .hero{background:#000}
+[hidden],#print{display:none!important}
+@media(max-width:900px){.bar{gap:10px;padding:10px 0}nav{order:3;width:100%;gap:0}nav button{padding:7px}#dial{width:168px}.hero{padding:24px}.cols,.reviewgrid,.consolegrid{grid-template-columns:1fr}#prompt{min-height:240px}.grid3{gap:8px}.tile{padding:14px}}
+@media(max-width:680px){#dial{display:none}.grid3{grid-template-columns:1fr}.heading{margin-top:16px}article,.hero{padding:16px}.graph{grid-template-columns:120px minmax(0,1fr)}button{padding:8px 10px}.toolbar{gap:6px}.bar{min-height:52px}.tile{display:grid;grid-template-columns:36px 1fr}.tile span:last-child{grid-column:2}.bar #status{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.reduce *{animation:none!important;transition:none!important}
+@media print{header,main,dialog{display:none!important}#print{display:block!important}body,#print *{background:white!important;color:black!important;font-size:10pt}#print h2{font-size:16pt;margin-top:1em}#print h3{font-size:13pt}#print section{break-inside:avoid}#print td,#print th{font-size:8pt;letter-spacing:0;padding:4px}#print .stamp{position:fixed;bottom:0;right:0;font-weight:bold}#print .scroll{overflow:visible}@page{margin:14mm}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#63e2c6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"><path d="M3 21h7l5-13 7 24 5-16 3 5h7"/><path d="M8 10A16 16 0 0 1 34 13M6 28a16 16 0 0 0 26 2" opacity=".52"/></svg>ARGUS</div>
+<nav id="nav"><button data-go="home">Home</button><button data-go="builder">Session builder</button><button data-go="history">History</button><button data-go="settings">Settings</button></nav>
+<div id="status">Local only</div></div></header>
+<main class="wrap">
+<div id="alert" role="alert" hidden></div>
+<section id="home">
+<div class="row spread heading"><div><small>SESSION STUDIO &nbsp; / &nbsp; 02</small><h1>Start a session</h1></div><button id="import">↥ &nbsp; Import report</button></div>
+<div class="hero"><div><div class="tag">SIMULATED &nbsp; / &nbsp; NO DEVICES</div><h2>Take a guided tour</h2>
+<p>Try a memory cue and a timed calculation, then replay the signals alongside your answers. No equipment or account required.</p>
+<div class="row"><button class="primary" id="start">▶ &nbsp; Run demo</button><button id="practice">Practice session</button></div></div><div id="dial"></div></div>
+<div class="grid3">
+<button class="tile" id="live"><span class="icon"></span><strong>Set up live devices ↗</strong><span>Choose inputs and check signal quality before you begin.</span></button>
+<button class="tile" data-go="builder"><span class="icon"></span><strong>Build a session ↗</strong><span>Edit prompts, timing, choices and skip rules.</span></button>
+<button class="tile" data-go="history"><span class="icon"></span><strong>Review history ↗</strong><span>Unlock saved reports or compare two sessions.</span></button>
+</div>
+<footer>For voluntary practice only. Measurements cannot determine truth, intent, guilt or hidden knowledge. No medical, investigative or employment use.</footer>
+</section>
+<section id="consent" hidden>
+<div class="heading"><small>LIVE SETUP &nbsp; / &nbsp; 01</small><h1>Consent & devices</h1></div>
+<div class="cols"><article><h2>Choose inputs</h2><p id="support"></p>
+<label><input id="mic" type="checkbox" checked> Microphone · sound level and speech activity</label>
+<label><input id="camera" type="checkbox"> Camera · eye, mouth and head geometry</label>
+<label><input id="serial" type="checkbox"> USB bridge · pulse and movement</label>
+<label><input id="words" type="checkbox"> Local English word timing · optional model</label>
+<label><input id="persist" type="checkbox"> Allow derived exports and encrypted saving</label>
+<label>Protocol <select id="protocol"></select></label>
+<label>Camera target <select id="fps"><option>30</option><option>60</option></select> fps</label>
+<label>Equipment ID <input id="rig" maxlength="24" placeholder="Optional, e.g. rig-01"></label></article>
+<article><h2>Participant agreement</h2><p>Processing stays on this computer. Camera frames and audio are processed in memory. No raw recordings or transcripts are saved. If selected, the local speech engine processes words to calculate timing.</p>
+<p>You may withdraw at any time. This stops capture and discards the unsaved session. Earlier exports and explicitly saved copies remain. Hiding this window stops live capture.</p>
+<p>Use for voluntary practice only. No covert monitoring, screening, diagnosis or legal decisions.</p>
+<label><input type="checkbox" id="agree"> I consent to these inputs and retention choices.</label>
+<div class="row"><button id="grant" class="primary" disabled>Check devices</button><button data-go="home">Cancel</button></div></article></div>
+</section>
+<section id="console" hidden>
+<div class="row toolbar"><button id="pause">Pause</button><button id="skip">Skip</button><button id="note">Annotate</button><button id="participant">Participant view</button><button id="finish">End & review</button><button id="erase" class="danger">Withdraw & clear</button></div>
+<div class="consolegrid"><article id="prompt"><div class="row spread"><small id="phase"></small><b id="time"></b></div><progress id="progress" max="1" value="0"></progress>
+<h2 id="task" aria-live="polite"></h2><p id="guide"></p><div id="choices" class="row"></div><div id="weak"></div>
+<video id="video" playsinline muted hidden></video><p id="deviceWarning" role="status"></p></article><article id="liveCharts"><div class="row spread"><h3>Signal monitor</h3><small id="elapsed"></small></div><div id="plots"></div></article></div>
+</section>
+<section id="builder" hidden>
+<div class="row spread heading"><div><small>PROTOCOLS &nbsp; / &nbsp; VERSION 2</small><h1>Session builder</h1></div><div class="row"><button id="loadPlan">Import</button><button id="savePlan">Export</button><button id="preview">Preview</button><button id="simulate">Simulate</button><button class="primary" id="usePlan">Set up live</button></div></div>
+<article><div class="row"><select id="templates" aria-label="Template"><option>Standard</option><option>Short demo</option><option>Practice</option></select><label>Name <input id="planName" maxlength="50"></label><span id="estimate"></span></div><p>Inputs optional. Live capture requires one selected device. Skips go to the next step unless a target is set. Changes stay in memory until exported.</p></article>
+<div id="editor"></div><div class="row"><select id="kind" aria-label="New step type"></select><button id="add">＋ Add before recovery</button></div>
+</section>
+<section id="review" hidden>
+<div class="row spread heading"><div><small id="reviewSource"></small><h1>Session review</h1></div><div class="row"><button id="json">JSON</button><button id="csv">Event CSV</button><button id="pdf">Print / PDF</button><button id="save" class="primary">Save privately</button><button id="clear" class="danger">Clear & exit</button></div></div>
+<div class="row" id="tools"><button id="play">▶ Play</button><select id="speed" aria-label="Playback speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>×<input aria-label="Playback position" type="range" min="0" step=".1" id="scrub"><b id="pos"></b><button id="full">Full timeline</button></div>
+<div class="reviewgrid"><article><h3>Events</h3><div id="events"></div></article><article><div class="row" id="channels"></div><div id="replay"></div></article></div>
+<article><div class="row spread"><h2 id="selected"></h2><label>Compare with <select id="ref"><option value="quiet">Quiet rest</option><option value="speech">Neutral speech</option></select></label></div><div id="summary"></div></article>
+<article><h2>Task responses</h2><div id="answers"></div></article>
+<article><h2>Session details</h2><div id="details"></div></article>
+</section>
+<section id="history" hidden><div class="heading"><small>PRIVATE STORAGE</small><h1>Saved sessions</h1></div><article><p>Unlock reports saved in this browser profile. Use a personal Windows account. Expired entries are removed on the next visit. Forgotten passphrases cannot be recovered.</p>
+<form class="row" id="unlock"><input type="password" aria-label="History passphrase" id="password" autocomplete="off" placeholder="Passphrase"><button class="primary">Unlock</button><button type="button" id="lock">Lock</button></form>
+<div class="row"><input id="search" placeholder="Code, date or protocol" aria-label="Search history"><select id="sourceFilter" aria-label="History source"><option>live</option><option>simulated</option></select></div>
+<div id="saved"></div><div id="comparison"></div></article></section>
+<section id="settings" hidden><div class="heading"><small>LOCAL WORKSPACE</small><h1>Settings</h1></div>
+<div class="cols"><article><h2>Display & export</h2><label><input type="checkbox" id="contrast"> High contrast</label><label><input type="checkbox" id="motion"> Reduce motion</label><label><input type="checkbox" id="compat"> Use v0.1 CSV columns</label><label>Keep new private saves for <select id="retention"><option>1</option><option>7</option><option>30</option><option>90</option></select> days</label><p>Preferences last until this window closes. Reports stay in memory until you explicitly save or export.</p></article>
+<article><h2>Diagnostics</h2><p id="diagnostics"></p><p>Local English speech timing requires Vosk and an installed model. Enable separately during consent. Voice activity works without transcription.</p><p>SpO₂ requires calibrated red and IR data and reference validation. PRV needs validated beat timing and window lengths. Predictive models are disabled pending validation.</p></article></div></section>
+</main>
+<div id="print"></div><input hidden type="file" id="file" accept=".json">
+<dialog id="modal"><form id="form"><h2 id="modalTitle"></h2><div id="fields"></div><div class="row"><button class="primary" id="submit">Confirm</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<script>"use strict";
+(() => {
+  // src/protocol.ts
+  var types = ["quiet", "speech", "cue", "arithmetic", "recognition", "question", "challenge", "effort", "recovery"];
+  var words = ["Harbor", "Willow", "Meadow", "Copper", "Lantern"];
+  function make(type, id) {
+    const defaults = {
+      quiet: ["Rest quietly", 60],
+      speech: ["Read aloud. “The path around the lake passes a wooden bench and a row of tall trees.”", 15],
+      cue: ["Harbor", 5],
+      arithmetic: ["18 + 7 = ?", 15, ["23", "24", "25", "26"], "25"],
+      recognition: ["Which word did you see?", 15, [...words], "Harbor"],
+      question: ["Do you prefer mornings or evenings?", 10, ["Mornings", "Evenings"]],
+      challenge: ["Which number is largest?", 8, ["27", "83", "38", "72"], "83"],
+      effort: ["How much effort did that take? 1 is low and 5 is high.", 10, ["1", "2", "3", "4", "5"]],
+      recovery: ["Return to quiet rest", 20]
+    };
+    const [prompt, seconds, options = [], correct = ""] = defaults[type];
+    return { id, type, prompt, seconds, options, correct, reference: type === "speech" ? "speech" : "quiet", marker: "", onSkip: "" };
+  }
+  function preset(name) {
+    const kinds = name === "Practice" ? ["quiet", "speech", "question", "challenge", "effort", "recovery"] : ["quiet", "speech", "cue", "arithmetic", "recognition", "recovery"];
+    return { version: 2, name, steps: kinds.map((k, i) => {
+      let s2 = make(k, "s" + (i + 1));
+      if (name === "Short demo") s2.seconds = [6, 6, 3, 7, 7, 6][i];
+      return s2;
+    }) };
+  }
+  function demand(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  function safe(s2, max = 200) {
+    return typeof s2 === "string" && s2.length <= max && !/[<>\\/\x00-\x1f]|javascript:|data:|\.\./i.test(s2);
+  }
+  function exact(o, keys2) {
+    return !!o && Object.keys(o).sort().join("|") === keys2.sort().join("|");
+  }
+  function validate(p) {
+    demand(exact(p, ["version", "name", "steps"]) && p.version === 2 && safe(p.name, 50) && p.name.trim() && Array.isArray(p.steps) && p.steps.length <= 30, "Use a named v2 protocol with up to 30 steps.");
+    demand(p.steps[0]?.type === "quiet" && p.steps[1]?.type === "speech" && p.steps.at(-1)?.type === "recovery", "Begin with quiet and speech. End with recovery.");
+    let cue = "";
+    p.steps.forEach((s2, i) => {
+      const label = "Step " + (i + 1) + " • ";
+      demand(exact(s2, Object.keys(make("quiet", "s1"))) && types.includes(s2.type) && safe(s2.id, 24) && /^[a-z][a-z0-9_-]*$/i.test(s2.id) && p.steps.findIndex((x) => x.id === s2.id) === i, label + "Check type and unique ID.");
+      demand((i < 2 || !["quiet", "speech"].includes(s2.type)) && (i === p.steps.length - 1 || s2.type !== "recovery"), label + "Keep reference and recovery steps in place.");
+      demand(Number.isInteger(s2.seconds) && s2.seconds >= 2 && s2.seconds <= 300, label + "Use 2 to 300 seconds.");
+      demand(safe(s2.prompt) && s2.prompt.trim() && safe(s2.marker, 48) && safe(s2.correct, 48) && ["quiet", "speech"].includes(s2.reference) && safe(s2.onSkip, 24), label + "Use plain text and a valid reference.");
+      demand(!s2.onSkip || i >= 2 && p.steps.findIndex((x) => x.id === s2.onSkip) > i, label + "Skip targets must point forward.");
+      const answers = ["arithmetic", "challenge", "recognition", "question", "effort"].includes(s2.type);
+      demand(Array.isArray(s2.options) && s2.options.length < 7 && (answers ? s2.options.length >= 2 : !s2.options.length) && s2.options.every((o) => safe(o, 48) && o.trim()) && new Set(s2.options).size === s2.options.length, label + "Check answer choices.");
+      demand(["recognition", "arithmetic", "challenge"].includes(s2.type) ? s2.options.includes(s2.correct) : !s2.correct, label + "Check correct answer.");
+      if (s2.type === "cue") cue = s2.prompt;
+      if (s2.type === "recognition") demand(s2.options.length >= 4 && s2.correct === cue, label + "Match the cue and include 3–5 alternatives.");
+    });
+    demand(duration(p) <= 1800, "Limit a protocol to 30 minutes.");
+    return p;
+  }
+  var duration = (p) => p.steps.reduce((a, b) => a + b.seconds, 0);
+  function ordered(plan, seed) {
+    const steps = structuredClone(validate(plan).steps);
+    let x = seed >>> 0;
+    const rnd = () => (x = Math.imul(1664525, x) + 1013904223 >>> 0) / 4294967296;
+    const initial = Math.floor(rnd() * 60);
+    let block = 0;
+    for (const s2 of steps) {
+      for (let i = s2.options.length - 1; i > 0; i--) {
+        let j = Math.floor(rnd() * (i + 1));
+        [s2.options[i], s2.options[j]] = [s2.options[j], s2.options[i]];
+      }
+      if (s2.type === "recognition") {
+        const a = s2.options;
+        a.splice(a.indexOf(s2.correct), 1);
+        a.splice((initial + block++) % (a.length + 1), 0, s2.correct);
+      }
+    }
+    return steps;
+  }
+
+  // src/metrics.ts
+  var definitions = {
+    hr: ["Pulse rate", "bpm", "#51dfc4", 40, 180, 1, "serial", "Eight-second IR autocorrelation. Motion, weak contact and timing gaps invalidate the window."],
+    eye: ["Eye opening", "ratio", "#83b6ff", 0, 0.52, 3, "camera", "Mean vertical eyelid separation divided by each eye width."],
+    mouth: ["Mouth opening", "ratio", "#ffbf7b", 0, 0.9, 3, "camera", "Lip separation divided by mouth width. Geometry only."],
+    audio: ["Sound level", "dBFS", "#c1a0ff", -100, 0, 1, "mic", "RMS level relative to digital full scale. Includes background sound."],
+    pose: ["Head roll", "°", "#f09ba8", -40, 40, 1, "camera", "Image-plane angle between the outer eye corners."],
+    motion: ["Motion", "g", "#a5d985", 0, 0.4, 3, "serial", "Combined acceleration variation about the mean over one second."],
+    voice: ["Voice activity", "fraction", "#b5b5ff", 0, 1, 2, "mic", "Fraction of 20 ms WebRTC VAD frames classified as speech. Background noise can trigger detection."]
+  };
+  var keys = Object.keys(definitions);
+  var mean = (a) => a.reduce((s2, x) => s2 + x, 0) / a.length;
+  var delta = (a, b) => a != null && b != null && Number.isFinite(a) && Number.isFinite(b) ? a - b : null;
+  var median = (a) => {
+    const b = a.slice().sort((x, y) => x - y);
+    return (b[Math.floor((b.length - 1) / 2)] + b[Math.floor(b.length / 2)]) / 2;
+  };
+  function summarize(data, start, seconds, baseline = false) {
+    const out = {};
+    for (const k of keys) {
+      const values = [], excluded = /* @__PURE__ */ Object.create(null);
+      let first = null, end2 = null, last = -1;
+      for (const p of data) {
+        const a = p.starts[k] ?? p.t, b = p.ends?.[k] ?? p.t;
+        let why = p.reasons[k] || (a < start - 1e-5 ? "Spans prompts" : !Number.isFinite(p[k]) ? "Missing" : b <= last ? "Repeated reading" : "");
+        if (why) {
+          excluded[why] = (excluded[why] || 0) + 1;
+          continue;
+        }
+        first ??= a;
+        end2 = b;
+        last = b;
+        values.push(p[k]);
+      }
+      const expected = Math.max(1, Math.round(seconds * 10)), n = values.length;
+      if (expected > data.length) excluded["Sampling gap"] = expected - data.length;
+      const coverage = Math.min(1, n / expected), valid = Math.min(seconds, n / 10);
+      const min = baseline ? k === "hr" ? 3 : 2 : 0.5;
+      const half = Math.floor(n / 2);
+      const unstable = baseline && n >= 10 && Math.abs(mean(values.slice(0, half)) - mean(values.slice(half))) > { hr: 12, eye: 0.15, mouth: 0.45, audio: 22, pose: 15, motion: 0.08, voice: 1 }[k];
+      const reason = unstable ? "Unstable reference" : valid + 1e-5 < min || coverage < (baseline ? 0.65 : 0.5) ? Object.keys(excluded).sort((a, b) => excluded[b] - excluded[a])[0] || "Too short" : "";
+      const center = median(values), mad = 1.4826 * median(values.map((v) => Math.abs(v - center)));
+      out[k] = { value: reason ? null : mean(values), valid, coverage, n, reason, excluded, start: first, end: end2, scale: !reason && n >= 30 && mad > 1e-5 ? mad : null };
+    }
+    return out;
+  }
+  function simulated(t, speech, task) {
+    const w = Math.sin(1.4 * t), blink = Math.cos(1.85 * t) > 0.98;
+    return { t, starts: {}, reasons: {}, hr: 70 + 4 * w + 2 * Math.sin(t * 3) + (task ? 6 : 0), eye: 0.29 + 0.025 * w - (blink ? 0.24 : 0), mouth: 0.05 + 0.01 * w + (speech ? 0.38 * Math.abs(Math.sin(t * 5)) : 0), audio: -70 + 5 * Math.sin(t * 10) + (speech ? 36 * Math.abs(Math.cos(t * 5)) : 0), pose: 2 * w, motion: 0.01 + 5e-3 * w, voice: speech ? 1 : 0, quiet: !speech, ...!blink && Math.cos(1.85 * (t - 0.1)) > 0.98 ? { blinkMs: 200 } : {} };
+  }
+  function sound(buf) {
+    let sq = 0, clips = 0;
+    for (const v of buf) {
+      sq += v * v;
+      if (Math.abs(v) >= 0.995) clips++;
+    }
+    return clips / buf.length >= 5e-3 ? { reason: "Clipped audio" } : !sq ? { reason: "Digital silence" } : { audio: 10 * Math.log10(sq / buf.length), reason: "" };
+  }
+
+  // src/session.ts
+  var versions = { session: 2, protocol: 2, event: 2, feature: 2, quality: 2, consent: 2, report: 2, algorithm: "0.2.0" };
+  var Session = class {
+    state = "idle";
+    source = "simulated";
+    consented = null;
+    protocol;
+    seed;
+    order;
+    index = 0;
+    attempt = 0;
+    created = (/* @__PURE__ */ new Date()).toISOString();
+    references = { quiet: {}, speech: {} };
+    events = [];
+    samples = [];
+    timeline = [];
+    errors = [];
+    devices = {};
+    t = 0;
+    start = 0;
+    first = 0;
+    origin = 0;
+    anchor = 0;
+    offset = 0;
+    answer = null;
+    latency = null;
+    familiarity = null;
+    weak = [];
+    constructor(p, seed) {
+      this.protocol = structuredClone(p);
+      this.seed = seed;
+      this.order = ordered(p, seed);
+    }
+    get current() {
+      return this.order[this.index];
+    }
+    get elapsed() {
+      return this.t - this.start;
+    }
+    move(next, ...from) {
+      demand(from.includes(this.state), "Invalid session transition");
+      this.state = next;
+    }
+    setup() {
+      this.move("consent", "idle");
+      this.source = "live";
+    }
+    grant(scope) {
+      demand(scope.camera || scope.mic || scope.serial, "Choose an input");
+      this.move("connecting", "consent", "failed");
+      this.consented = { ...scope };
+    }
+    ready(ok) {
+      this.move(ok ? "check" : "failed", "connecting");
+    }
+    mark(action, note = "") {
+      this.timeline.push({ action, note, t: this.t, wall: Date.now() });
+    }
+    begin(now2) {
+      this.move("running", this.source === "live" ? "check" : "idle");
+      this.origin = now2;
+      this.present(now2);
+    }
+    present(now2) {
+      this.anchor = now2;
+      this.offset = this.start = this.t;
+      this.first = this.samples.length;
+      this.answer = this.latency = this.familiarity = null;
+      this.mark("present", this.current.id);
+      if (this.current.marker) this.mark("marker", this.current.marker);
+    }
+    update(now2) {
+      if (this.state === "running") this.t = Math.max(this.t, this.offset + (now2 - this.anchor) / 1e3);
+    }
+    record(p) {
+      if (this.state === "running" && p.t >= this.start && p.t > (this.samples.at(-1)?.t ?? -1)) this.samples.push(p);
+    }
+    respond(value2, now2) {
+      this.update(now2);
+      if (this.state !== "running" || this.answer !== null || this.elapsed >= this.current.seconds || !this.current.options.includes(value2)) return;
+      this.answer = value2;
+      this.latency = this.elapsed;
+      this.mark("response", value2);
+    }
+    pause(now2) {
+      this.update(now2);
+      this.move("paused", "running");
+      this.mark("pause");
+    }
+    resume(now2) {
+      this.move("running", "paused");
+      this.anchor = now2;
+      this.offset = this.t;
+      this.mark("resume");
+    }
+    finish(now2, reason = "finished") {
+      if (this.state !== "running" && !(reason === "ended" && this.state === "paused")) return;
+      this.update(now2);
+      const step = this.current, ref = step.type === "quiet" || step.type === "speech" ? step.type : null;
+      const data = this.samples.slice(this.first), stats = summarize(data, this.start, this.elapsed, !!ref);
+      const change = {}, drift = [];
+      this.weak = [];
+      for (const k of keys) {
+        const base = this.references[step.reference][k];
+        change[k] = ref ? null : delta(stats[k].value, base?.value);
+        if (step.type === "recovery" && base?.scale && Math.abs(change[k] ?? 0) > 3 * base.scale) drift.push(k);
+        if (ref && reason === "finished" && this.references[ref][k]?.value == null) {
+          this.references[ref][k] = stats[k];
+          if (stats[k].value == null && this.consented?.[definitions[k][6]]) this.weak.push(k);
+        }
+      }
+      const levels = data.map((p) => p.audio).filter((v) => v != null).sort((a, b) => a - b);
+      const quiet = data.filter((p) => p.quiet != null);
+      this.events.push({ ...step, expected: step.correct, attempt: this.attempt, start_s: this.start, duration_s: this.elapsed, reason, answer: this.answer, latency_s: this.latency, correct: this.answer === null || !step.correct ? null : this.answer === step.correct, familiarity: this.familiarity, stats, change, drift, blinks: data.flatMap((p) => p.blinkMs ? [p.blinkMs] : []), quiet_s: quiet.length ? quiet.filter((p) => p.quiet).length / 10 : null, noiseFloor: levels[Math.floor(levels.length * 0.1)] ?? null });
+      this.mark(reason === "finished" && step.options.length && this.answer === null ? "timeout" : reason, step.id);
+      if (reason === "ended" || this.index === this.order.length - 1) {
+        this.state = "review";
+        return;
+      }
+      if (this.weak.length && this.attempt < 2) {
+        this.state = "calibration";
+        return;
+      }
+      this.advance(now2, reason === "skipped" ? step.onSkip : "");
+    }
+    advance(now2, target = "") {
+      this.index = target ? this.order.findIndex((s2) => s2.id === target) : this.index + 1;
+      this.attempt = 0;
+      this.present(now2);
+    }
+    decide(now2, action) {
+      this.move(action === "end" ? "review" : "running", "calibration");
+      this.mark(action);
+      if (action === "end") return;
+      if (action === "continue") return this.advance(now2);
+      this.attempt++;
+      if (action === "extend") this.current.seconds = Math.min(300, this.current.seconds + 15);
+      this.present(now2);
+    }
+    withdraw() {
+      this.state = "withdrawn";
+      this.samples.length = this.events.length = this.timeline.length = this.errors.length = this.order.length = 0;
+      this.consented = null;
+      this.references = { quiet: {}, speech: {} };
+      this.answer = this.latency = this.familiarity = null;
+      this.devices = {};
+      this.weak = [];
+    }
+    report() {
+      demand(this.state === "review", "End the session to export");
+      return {
+        version: 2,
+        versions,
+        created: this.created,
+        source: this.source,
+        consented: this.consented,
+        protocol: this.protocol,
+        seed: this.seed,
+        order: this.order,
+        units: Object.fromEntries(keys.map((k) => [k, definitions[k][1]])),
+        timebase: "Monotonic seconds excluding pauses and calibration decisions. Wall markers in Unix ms.",
+        sampleHz: 10,
+        devices: this.devices,
+        references: this.references,
+        events: this.events,
+        timeline: this.timeline,
+        errors: this.errors,
+        samples: this.samples,
+        model: { status: "Abstained", reason: "No validated effort model or channel combination" },
+        limitations: "Voluntary practice only. Descriptive measurements cannot establish truth, intent, guilt, hidden knowledge or diagnosis. No raw recordings."
+      };
+    }
+  };
+
+  // src/serial.ts
+  function crc(line) {
+    let c = 65535;
+    for (let i = 0; i < line.length; i++) {
+      c ^= line.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++) c = (c << 1 ^ (c & 32768 ? 4129 : 0)) & 65535;
+    }
+    return c.toString(16).padStart(4, "0").toUpperCase();
+  }
+  function parse(line) {
+    if (line.length > 104) return null;
+    const v2 = line.startsWith("A2,");
+    if (v2) {
+      if (line.at(-5) !== "*" || crc(line.slice(0, -5)) !== line.slice(-4)) return null;
+      line = line.slice(3, -5);
+    }
+    const parts = line.split(",");
+    if (parts.some((s2) => !(v2 ? /^-?\d+$/ : /^-?\d+(?:\.\d+)?$/).test(s2))) return null;
+    const n = parts.map(Number);
+    if (v2 ? ![8, 11].includes(n.length) : n.length !== 5) return null;
+    const [ms, ir] = v2 ? [n[1], n[3]] : n;
+    const a = v2 ? n.slice(4, 7).map((x) => x / 1e3) : n.slice(2);
+    const uint = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+    if (!uint(ms, 4294967295) || !uint(ir, 262143) || a.some((x) => Math.abs(x) > 16)) return null;
+    if (!v2) return { ms, ir, a, flags: 0 };
+    if (!uint(n[0], 4294967295) || !uint(n[2], 262143) || !uint(n.at(-1), 255)) return null;
+    const gyro = n.length === 11 ? n.slice(7, 10).map((x) => x / 10) : void 0;
+    return gyro?.some((x) => Math.abs(x) > 2e3) ? null : { ms, ir, a, seq: n[0], red: n[2], gyro, flags: n.at(-1) };
+  }
+  function motion(x) {
+    return Math.sqrt([0, 1, 2].reduce((s2, j) => {
+      const axis = x.map((r) => r.a[j]), m = mean(axis);
+      return s2 + mean(axis.map((v) => (v - m) ** 2));
+    }, 0));
+  }
+  function estimate(x) {
+    if (x.length !== 800) return { why: "Collecting 8 s" };
+    if (x.some((r, i) => r.flags || i && Math.abs(r.ms - x[i - 1].ms - 10) > 3)) return { why: "Timing gap or device fault" };
+    const ir = x.map((r) => r.ir), dc = mean(ir);
+    if (dc < 100 || Math.min(...ir) < 2 || Math.max(...ir) >= 262143) return { why: "Check contact or clipping" };
+    if (motion(x) > 0.08) return { why: "Excess motion" };
+    const y = ir.slice(50, -50).map((v, i) => v - mean(ir.slice(i, i + 101)));
+    if (Math.sqrt(mean(y.map((v) => v * v))) / dc < 5e-4) return { why: "Flat or weak pulse" };
+    const ac = [];
+    for (let lag2 = 0; lag2 <= 151; lag2++) {
+      let a = 0, b = 0, c = 0;
+      for (let i = lag2; i < y.length; i++) {
+        a += y[i] * y[i - lag2];
+        b += y[i] ** 2;
+        c += y[i - lag2] ** 2;
+      }
+      ac.push(a / Math.sqrt(b * c));
+    }
+    const peaks = ac.map((z, i) => i >= 34 && z > ac[i - 1] && z >= ac[i + 1] ? z : -1);
+    const best = Math.max(...peaks), lag = peaks.findIndex((n) => n > 0.6 && n >= best * 0.9);
+    return lag < 0 ? { why: "Irregular pulse" } : { why: "", hr: 6e3 / lag, periodicity: ac[lag] };
+  }
+  var Sensor = class {
+    rows = [];
+    last;
+    arrival = -Infinity;
+    offset = 0;
+    start = 0;
+    checked = -Infinity;
+    pulse = { why: "Collecting 8 s" };
+    diag = { lost: 0, bad: 0, segments: 0, maxJitterMs: 0, driftMs: 0, rateHz: 0, depth: 0, packets: 0, stale: 0 };
+    reset() {
+      this.rows = [];
+      this.last = void 0;
+      this.checked = -Infinity;
+      this.pulse = { why: "Collecting 8 s" };
+    }
+    push(line, now2) {
+      const p = parse(line), d = this.diag;
+      if (!p || p.flags) {
+        d.bad++;
+        this.reset();
+        return;
+      }
+      const prev = this.last;
+      if (prev) {
+        const dt = p.ms - prev.ms;
+        const step = p.seq != null && prev.seq != null ? p.seq - prev.seq : Math.round(dt / 10);
+        if (step !== 1 || Math.abs(dt - 10) > 3 || now2 - this.arrival > 400 || prev.seq == null !== (p.seq == null)) {
+          if (step > 1) d.lost += step - 1;
+          this.reset();
+        } else d.maxJitterMs = Math.max(d.maxJitterMs, Math.abs(now2 - this.arrival - dt));
+      }
+      if (!this.last) {
+        this.offset = now2 - p.ms;
+        this.start = p.ms;
+        d.segments++;
+      }
+      d.driftMs = now2 - p.ms - this.offset;
+      this.rows.push(p);
+      if (this.rows.length > 800) this.rows.shift();
+      this.last = p;
+      this.arrival = now2;
+      d.depth = this.rows.length;
+      d.packets++;
+      if (d.depth > 1) d.rateHz = (d.depth - 1) * 1e3 / (p.ms - this.rows[0].ms);
+    }
+    read(now2) {
+      if (now2 - this.arrival > 400) {
+        if (this.last) this.diag.stale++;
+        this.reset();
+        return { why: "No recent USB data" };
+      }
+      if (now2 - this.checked >= 500) {
+        this.checked = now2;
+        this.pulse = estimate(this.rows);
+      }
+      return { ...this.pulse, movement: this.rows.length >= 100 ? motion(this.rows.slice(-100)) : void 0 };
+    }
+  };
+
+  // src/devices.ts
+  var local = location.origin === "http://127.0.0.1:8765";
+  var token = local ? location.hash.slice(1) : "";
+  var service = local && /^[\w-]{40,50}$/.test(token);
+  if (service) {
+    history.replaceState(null, "", "/");
+    const alive = () => fetch("/alive", { method: "POST", headers: { Authorization: token } }).catch(() => {
+    });
+    alive();
+    setInterval(alive, 25e3);
+  }
+  var serial = navigator.serial;
+  var Blink = class {
+    low = 0;
+    last = 0;
+    push(eye, at) {
+      if (eye == null || at - this.last > 150) this.low = 0;
+      this.last = at;
+      if (eye != null && eye < 0.16 && !this.low) this.low = at;
+      else if (eye != null && eye > 0.21 && this.low) {
+        const d = at - this.low;
+        this.low = 0;
+        if (d >= 60 && d <= 500) return Math.round(d);
+      }
+    }
+  };
+  var processor = `class Chunk extends AudioWorkletProcessor{
+ constructor(){super();this.buffer=new Int16Array(1600);this.n=0}
+ process(inputs){let data=inputs[0]?.[0];if(data)for(let x of data){
+ this.buffer[this.n++]=Math.min(32767,Math.max(-32768,Math.round(x*32768)))
+ if(this.n===1600){this.port.postMessage(this.buffer);this.n=0}
+ }return true}
+}registerProcessor('chunk',Chunk)`;
+  var Capture = class {
+    active = true;
+    streams = [];
+    sockets = [];
+    sensor = new Sensor();
+    ctx;
+    analyser;
+    buf = new Float32Array(2048);
+    face;
+    faceLoop = 0;
+    seen = -1;
+    blink = new Blink();
+    blinkMs;
+    times = [];
+    reader;
+    usb = false;
+    port;
+    voice;
+    words = [];
+    speechStart = 0;
+    scope;
+    errors = [];
+    video;
+    started = performance.now();
+    diagnostics = { processed: 0, droppedFrames: 0, droppedAudio: 0, queuePeak: 0, effectiveFps: 0, serial: this.sensor.diag };
+    constructor(scope, video2) {
+      this.scope = scope;
+      this.video = video2;
+    }
+    warn(message) {
+      if (this.active && !this.errors.includes(message)) this.errors.push(message);
+    }
+    socket(kind) {
+      const ws = new WebSocket("ws://127.0.0.1:8765/" + kind, token);
+      this.sockets.push(ws);
+      ws.onclose = () => this.warn(kind + " processor offline");
+      return ws;
+    }
+    async open(fps) {
+      if (this.scope.serial && serial) {
+        try {
+          const p = await serial.requestPort();
+          if (!this.active) return;
+          await p.open({ baudRate: 115200 });
+          if (!this.active) {
+            await p.close();
+            return;
+          }
+          this.usb = true;
+          this.port = p;
+          void this.readPort(p);
+        } catch {
+          this.warn("USB permission or connection failed");
+        }
+      }
+      for (const key2 of ["mic", "camera"]) {
+        if (!this.active) return;
+        if (!this.scope[key2]) continue;
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia(key2 === "mic" ? { audio: { sampleRate: { ideal: 48e3 }, autoGainControl: false, noiseSuppression: false, echoCancellation: false } } : { video: { width: 640, height: 480, frameRate: { ideal: fps } } });
+          if (!this.active) {
+            stream.getTracks().forEach((t) => t.stop());
+            return;
+          }
+          this.streams.push(stream);
+          const track = stream.getTracks()[0], s2 = track.getSettings();
+          this.diagnostics[key2] = { sampleRate: s2.sampleRate, frameRate: s2.frameRate, width: s2.width, height: s2.height };
+          track.onended = () => {
+            this.warn(key2 + " permission lost. Restart explicitly to reconnect.");
+            if (key2 === "camera") this.face = void 0;
+          };
+          if (key2 === "mic") await this.audio(stream);
+          else this.camera(stream);
+        } catch {
+          stream?.getTracks().forEach((t) => t.stop());
+          this.warn("Cannot open " + key2 + ". Check permissions.");
+        }
+      }
+    }
+    get available() {
+      return this.usb || this.streams.some((s2) => s2.getTracks().some((t) => t.readyState === "live"));
+    }
+    async readPort(p) {
+      const reader = this.reader = p.readable.getReader();
+      try {
+        let buffer = "", decoder = new TextDecoder();
+        while (this.active) {
+          const { value: value2, done } = await reader.read();
+          if (done || !this.active) break;
+          const lines = (buffer + decoder.decode(value2)).split("\n");
+          buffer = lines.pop();
+          if (buffer.length > 105) buffer = "!overflow!";
+          for (const line of lines) this.sensor.push(line.replace(/\r$/, ""), performance.now());
+        }
+      } catch {
+        this.warn("USB read failed");
+      } finally {
+        reader.releaseLock();
+        this.usb = false;
+        this.warn("USB disconnected");
+        this.sensor.reset();
+        await p.close().catch(() => {
+        });
+      }
+    }
+    async audio(stream) {
+      const ctx = this.ctx = new AudioContext({ sampleRate: 16e3 });
+      await ctx.resume();
+      if (!this.active) return;
+      const src = ctx.createMediaStreamSource(stream), a = this.analyser = ctx.createAnalyser();
+      a.fftSize = 2048;
+      src.connect(a);
+      if (!service || !ctx.audioWorklet) return;
+      const url = URL.createObjectURL(new Blob([processor], { type: "text/javascript" }));
+      try {
+        await ctx.audioWorklet.addModule(url);
+        if (!this.active) return;
+        const ws = this.socket(this.scope.transcribe ? "words" : "vad");
+        const work = new AudioWorkletNode(ctx, "chunk", { numberOfOutputs: 0 });
+        const pending = [];
+        work.port.onmessage = (e) => {
+          if (!this.active) return;
+          if (ws.readyState !== 1 || pending.length >= 3) {
+            this.diagnostics.droppedAudio++;
+            return;
+          }
+          const now2 = performance.now();
+          if (!this.speechStart) this.speechStart = now2 - 100;
+          pending.push(now2);
+          this.diagnostics.queuePeak = Math.max(pending.length, this.diagnostics.queuePeak);
+          ws.send(e.data);
+        };
+        ws.onmessage = (e) => {
+          if (!this.active) return;
+          const data = JSON.parse(e.data);
+          if (data.missing) {
+            this.warn("English model missing. Voice activity only.");
+            return;
+          }
+          this.voice = { value: data.voice, at: pending.shift() ?? 0 };
+          if (data.words) this.words.push(...data.words);
+        };
+        src.connect(work);
+      } catch {
+        this.warn("Voice activity unavailable. Level only.");
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+    camera(stream) {
+      const video2 = this.video;
+      video2.srcObject = stream;
+      video2.play().catch(() => {
+      });
+      const c = document.createElement("canvas"), g = c.getContext("2d");
+      const ws = this.socket("face");
+      let busy = false, at = 0, last = -1;
+      ws.onmessage = (e) => {
+        if (!this.active) return;
+        busy = false;
+        const f = { ...JSON.parse(e.data), at };
+        this.face = f;
+        this.times.push(at);
+        if (this.times.length > 30) this.times.shift();
+        this.diagnostics.processed++;
+        this.diagnostics.frameLatencyMs = performance.now() - at;
+        this.diagnostics.effectiveFps = this.times.length > 1 ? (this.times.length - 1) * 1e3 / (at - this.times[0]) : 0;
+        const blink = this.blink.push(f.eye, at);
+        if (blink) this.blinkMs = blink;
+      };
+      this.faceLoop = window.setInterval(() => {
+        if (!this.active || ws.readyState !== 1 || video2.readyState < 2 || stream.getVideoTracks()[0].muted || last === video2.currentTime) return;
+        if (busy) {
+          this.diagnostics.droppedFrames++;
+          return;
+        }
+        busy = true;
+        last = video2.currentTime;
+        at = performance.now();
+        c.width = Math.min(640, video2.videoWidth);
+        c.height = Math.round(c.width * video2.videoHeight / video2.videoWidth);
+        g.drawImage(video2, 0, 0, c.width, c.height);
+        c.toBlob((blob) => {
+          if (this.active && blob && ws.readyState === 1 && blob.size < 2e5) ws.send(blob);
+          else busy = false;
+        }, "image/jpeg", 0.8);
+      }, 40);
+    }
+    read(t, now2) {
+      const p = { t, starts: {}, ends: {}, reasons: {}, metadata: {} }, r = p.reasons;
+      const live = (kind) => this.streams.some((s2) => s2.getTracks().some((x) => x.kind === kind && !x.muted && x.readyState === "live"));
+      if (this.analyser && this.ctx?.state === "running" && live("audio")) {
+        this.analyser.getFloatTimeDomainData(this.buf);
+        const v = sound(this.buf);
+        if (v.reason) r.audio = v.reason;
+        else {
+          p.audio = v.audio;
+          p.starts.audio = t - 0.128;
+          p.quiet = v.audio < -55;
+        }
+        if (this.voice && now2 - this.voice.at < 200 && !v.reason) {
+          p.voice = this.voice.value;
+          p.ends.voice = t - (now2 - this.voice.at) / 1e3;
+          p.starts.voice = p.ends.voice - 0.1;
+        } else r.voice = v.reason || "Voice detector unavailable";
+      } else r.voice = r.audio = this.scope.mic ? "Microphone unavailable" : "Not selected";
+      const f = this.face;
+      let why = !this.scope.camera ? "Not selected" : !live("video") ? "Camera unavailable" : !f || now2 - f.at > 300 ? "Tracking stale" : f.why || (f.at === this.seen ? "No fresh frame" : this.diagnostics.effectiveFps < 8 ? "Frame rate below 8 fps" : "");
+      if (f && f.count === 1 && !why) {
+        this.seen = f.at;
+        p.blinkMs = this.blinkMs;
+        this.blinkMs = void 0;
+        p.metadata.frameAgeMs = now2 - f.at;
+        for (const k of ["eye", "mouth", "pose"]) {
+          p[k] = f[k];
+          p.starts[k] = p.ends[k] = t - (now2 - f.at) / 1e3;
+        }
+      } else r.eye = r.mouth = r.pose = why || "Face lost";
+      if (this.usb) {
+        const v = this.sensor.read(now2), last = this.sensor.last;
+        if (last) {
+          p.metadata = { ...p.metadata, deviceMs: last.ms, arrivalMs: this.sensor.arrival - this.started, segment: this.sensor.diag.segments, uncertaintyMs: Math.abs(this.sensor.diag.driftMs) + 10, ...last.seq != null ? { seq: last.seq } : {} };
+        }
+        if ("movement" in v && v.movement != null) {
+          p.motion = v.movement;
+          p.starts.motion = t - 1;
+        } else r.motion = v.why || "Collecting 1 s";
+        if ("hr" in v && v.hr != null) {
+          p.hr = v.hr;
+          p.starts.hr = t - 8 - (now2 - this.sensor.checked) / 1e3;
+          p.metadata.periodicity = v.periodicity;
+        } else r.hr = v.why;
+      } else r.hr = r.motion = this.scope.serial ? "USB disconnected" : "No USB selected";
+      return p;
+    }
+    resetWindow() {
+      this.sensor.reset();
+      this.face = this.voice = this.blinkMs = void 0;
+      this.blink = new Blink();
+    }
+    stop() {
+      this.active = false;
+      clearInterval(this.faceLoop);
+      this.streams.forEach((s2) => s2.getTracks().forEach((t) => t.stop()));
+      this.streams = [];
+      this.sockets.forEach((w) => {
+        w.onmessage = w.onclose = null;
+        w.close();
+      });
+      this.sockets = [];
+      void this.ctx?.close().catch(() => {
+      });
+      this.ctx = void 0;
+      this.analyser = void 0;
+      this.buf.fill(0);
+      void this.reader?.cancel().catch(() => {
+      });
+      this.video.srcObject = null;
+      this.resetWindow();
+      this.usb = false;
+      this.words = [];
+    }
+  };
+
+  // src/reports.ts
+  var esc = (s2) => String(s2 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var finite = (v) => typeof v === "number" && Number.isFinite(v);
+  function importReport(x) {
+    const legacy = x?.version === 1;
+    demand((legacy || x?.version === 2) && ["live", "simulated"].includes(x.source) && Array.isArray(x.samples) && x.samples.length <= 36e3 && Array.isArray(x.events) && x.events.length > 0 && x.events.length <= 40 && x.units && Array.isArray(x.errors), "Unsupported or empty ARGUS report.");
+    let last = -1;
+    for (const p of x.samples) {
+      demand(finite(p.t) && p.t >= 0 && p.t >= last && p.t <= 3600 && keys.every((k) => p[k] == null || finite(p[k])), "Invalid trace or time order.");
+      last = p.t;
+      if (legacy) {
+        p.reasons = {};
+        p.starts = {};
+      }
+    }
+    if (legacy) {
+      demand(x.baseline && "consented" in x, "Missing v0.1 metadata.");
+      x.versions = { ...versions, feature: 1, algorithm: "0.1" };
+      x.references = { quiet: {}, speech: {} };
+      x.devices = {};
+      x.timeline = [];
+      x.protocol = { name: "v0.1 import", steps: [], version: 1 };
+      x.created = x.consented?.at ?? "Unknown";
+      for (const k of keys) if (finite(x.baseline[k])) x.references.quiet[k] = { value: x.baseline[k], start: null, end: null, scale: null, coverage: null, valid: null, n: null, reason: "", excluded: {} };
+      x.events = x.events.map((old, i) => {
+        const type = ["quiet", "speech", "cue", "arithmetic", "recognition", "recovery"][i] ?? "question";
+        const data = x.samples.filter((p) => p.t >= old.start_s && p.t < old.start_s + old.duration_s);
+        const stats = summarize(data, old.start_s, old.duration_s);
+        for (const k of keys) {
+          const known = finite(old.avg?.[k]);
+          stats[k] = { ...stats[k], value: known ? old.avg[k] : null, reason: known ? "" : "Unknown in v0.1", coverage: old.coverage?.[k] ?? null, valid: null, start: null, end: null, scale: null, excluded: {} };
+        }
+        return { ...make(type, "s" + i), ...old, reference: "quiet", prompt: old.title || old.name, options: old.options || [], expected: old.expected || "", correct: old.correct ?? null, stats, attempt: 0, blinks: [], quiet_s: null, noiseFloor: null, familiarity: null, drift: [] };
+      });
+    } else {
+      validate(x.protocol);
+      demand(x.versions?.algorithm === versions.algorithm && x.references?.quiet && x.references.speech && Array.isArray(x.timeline) && x.devices && keys.every((k) => x.units[k] === definitions[k][1]), "Unsupported report schema or units.");
+    }
+    last = 0;
+    for (const e of x.events) {
+      demand(typeof e.prompt === "string" && typeof e.type === "string" && Array.isArray(e.options) && e.options.every((v) => typeof v === "string") && ["quiet", "speech"].includes(e.reference) && Array.isArray(e.blinks) && Array.isArray(e.drift) && finite(e.start_s) && e.start_s >= last - 1e-3 && finite(e.duration_s) && e.duration_s >= 0 && e.start_s + e.duration_s <= 3600, "Invalid event.");
+      last = e.start_s + e.duration_s;
+      for (const k of keys) {
+        const a = e.stats[k];
+        demand(a && a.excluded && (a.value === null || finite(a.value)) && (legacy || finite(a.coverage) && a.coverage >= 0 && a.coverage <= 1 && finite(a.valid)), "Invalid quality record.");
+      }
+    }
+    return x;
+  }
+  function field(v) {
+    if (v == null) return "";
+    if (typeof v === "number") return String(v);
+    let s2 = String(v).replace(/[\r\n]/g, " ");
+    if (/^\s*[=+@-]/.test(s2)) s2 = "'" + s2;
+    return '"' + s2.replace(/"/g, '""') + '"';
+  }
+  function csv(r, compat = false) {
+    const head = "source,event,start_s,duration_s,pulse_delta_bpm,eye_delta,mouth_delta,audio_delta_db,answer,correct,latency_s,status".split(",");
+    if (!compat) head.push("id", "prompt", "reference", "familiarity", "recovery_drift", ...keys.flatMap((k) => ["value", "unit", "baseline", "delta", "valid_s", "coverage", "reason", "excluded", "from", "to"].map((c) => k + "_" + c)));
+    return [head.join(","), ...r.events.map((e) => {
+      const row = [r.source, e.name ?? e.type, e.start_s, e.duration_s, e.change.hr, e.change.eye, e.change.mouth, e.change.audio, e.answer, e.correct, e.latency_s, e.reason];
+      if (!compat) row.push(e.id, e.prompt, e.reference, e.familiarity, e.drift.join(" "), ...keys.flatMap((k) => {
+        const a = e.stats[k];
+        return [a.value, definitions[k][1], r.references[e.reference][k]?.value, e.change[k], a.valid, a.coverage, a.reason, JSON.stringify(a.excluded), a.start, a.end];
+      }));
+      return row.map(field).join(",");
+    })].join("\r\n");
+  }
+  var fmt = (v, n = 1, signed = false) => v != null && Number.isFinite(v) ? (signed && v > 0 ? "+" : "") + v.toFixed(n) : "—";
+  var pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
+  function compare(r, b) {
+    demand(r.source === b.source && r.version === 2 && b.version === 2 && r.versions.algorithm === b.versions.algorithm, "Source or feature versions differ.");
+    demand(JSON.stringify(r.protocol) === JSON.stringify(b.protocol) && JSON.stringify(r.units) === JSON.stringify(b.units), "Protocol, baseline definitions or units differ.");
+    if (r.source === "live") demand(r.devices.rig && r.devices.rig === b.devices.rig && ["camera", "mic"].every((k) => JSON.stringify(r.devices[k]) === JSON.stringify(b.devices[k])) && !!r.consented?.serial === !!b.consented?.serial, "Set the same equipment ID and match input settings to compare live reports.");
+    return r.events.flatMap((e) => {
+      const prior = b.events.find((a) => a.id === e.id && a.reference === e.reference && a.attempt === e.attempt && a.reason === "finished");
+      if (!prior || e.reason !== "finished") return [];
+      return keys.flatMap((k) => {
+        let diff = delta(e.change[k], prior.change[k]);
+        return diff == null ? [] : [e.type + " · " + definitions[k][0] + " " + fmt(diff, definitions[k][5], true) + " " + definitions[k][1]];
+      });
+    });
+  }
+
+  // src/view.ts
+  var $ = (id) => document.getElementById(id);
+  var input = (id) => $(id);
+  var value = (id) => input(id).value;
+  var checked = (id) => input(id).checked;
+  var text = (id, v) => $(id).textContent = String(v);
+  var html = (id, v) => $(id).innerHTML = v;
+  var click = (id, fn) => $(id).onclick = fn;
+  var clock = (n) => [Math.floor(n / 60), Math.floor(n % 60)].map((x) => String(x).padStart(2, "0")).join(":");
+  var btn = (s2, fn, cls = "") => {
+    let b = document.createElement("button");
+    b.textContent = s2;
+    b.onclick = fn;
+    b.className = cls;
+    return b;
+  };
+  var display = (k, v, signed = false) => fmt(v, definitions[k][5], signed);
+  function plots(id) {
+    html(id, keys.map((k) => `<div class="graph"><div><span>${definitions[k][0]}</span><b></b><span></span></div><canvas aria-label="${definitions[k][0]} trace"></canvas></div>`).join(""));
+  }
+  function draw(id, points, base, from, to, at, markers = []) {
+    const current = points.findLast((p2) => p2.t <= at + 1e-4);
+    const p = current && at - current.t < 0.31 ? current : null;
+    const data = points.filter((s2) => s2.t >= from && s2.t <= to);
+    const span = Math.max(0.1, to - from);
+    keys.forEach((k, i) => {
+      const row = $(id).children[i];
+      if (id === "replay") row.hidden = !checked("show" + k);
+      if (!row.offsetWidth) return;
+      const [, title, color, lo, hi] = definitions[k], v = p?.[k], b = base[k]?.value;
+      const num = row.querySelector("b");
+      num.style.color = color;
+      num.textContent = display(k, v) + " " + title;
+      row.querySelectorAll("span")[1].textContent = v == null ? p?.reasons?.[k] || "No reading" : b == null ? "No reference" : "Δ " + display(k, delta(v, b), true);
+      const canvas = row.querySelector("canvas"), w = canvas.clientWidth, h = canvas.clientHeight;
+      const ratio = Math.min(devicePixelRatio, 2);
+      if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+        canvas.width = Math.round(w * ratio);
+        canvas.height = Math.round(h * ratio);
+      }
+      const c = canvas.getContext("2d");
+      c.setTransform(ratio, 0, 0, ratio, 0, 0);
+      c.clearRect(0, 0, w, h);
+      const x = (t) => w * (t - from) / span, y = (z) => Math.max(2, Math.min(h - 2, h - 2 - (h - 4) * (z - lo) / (hi - lo)));
+      const line = (a, b2, d, e, color2) => {
+        c.strokeStyle = color2;
+        c.beginPath();
+        c.moveTo(a, b2);
+        c.lineTo(d, e);
+        c.stroke();
+      };
+      c.lineWidth = 1;
+      for (let j = 0; j <= 10; j++) line(j * w / 10, 0, j * w / 10, h, "#243849");
+      for (let j = 0; j <= 3; j++) line(0, j * h / 3, w, j * h / 3, "#243849");
+      if (b != null) {
+        c.setLineDash([5, 4]);
+        line(0, y(b), w, y(b), "#879eb0");
+        c.setLineDash([]);
+      }
+      for (const t of markers) if (t >= from && t <= to) line(x(t), 0, x(t), h, "#987b58");
+      c.strokeStyle = color;
+      c.beginPath();
+      c.lineWidth = 1.8;
+      let prev = -1;
+      for (const s2 of data) {
+        const z = s2[k];
+        if (z == null) {
+          prev = -1;
+          continue;
+        }
+        if (prev < 0 || s2.t - prev > 0.25) c.moveTo(x(s2.t), y(z));
+        else c.lineTo(x(s2.t), y(z));
+        prev = s2.t;
+      }
+      c.stroke();
+      if (id === "replay") line(x(at), 0, x(at), h, "#ffffff");
+    });
+  }
+  function table(head, rows) {
+    return `<div class="scroll"><table><thead><tr>${head.map((h) => "<th>" + esc(h) + "</th>").join("")}</tr></thead><tbody>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + esc(c ?? "—") + "</td>").join("") + "</tr>").join("")}</tbody></table></div>`;
+  }
+  function summary(r, e, ref, paper = false) {
+    const bas = r.references[ref];
+    let info = "";
+    const rows = keys.map((k) => {
+      const [name, unit, , , , , device, why] = definitions[k], a = e.stats[k], b = bas[k];
+      const change = delta(a.value, b?.value);
+      const excluded = Object.entries(a.excluded).map(([reason, count]) => reason + " × " + count).join(", ");
+      const quality = a.value == null ? "Unavailable · " + a.reason : b?.value == null ? "Recalibrate · " + (b?.reason || "No reference") : a.coverage == null ? "Unknown" : a.coverage < 0.9 ? "Limited" : "Ready";
+      const window2 = fmt(a.start) + " – " + fmt(a.end);
+      info += `<details><summary>${name} · ${esc(quality)}</summary><p>${why} Accepted window ${window2} s. Reference ${fmt(b?.start)} – ${fmt(b?.end)} s. Exclusions by 100 ms tick — ${esc(excluded || "none reported")}. Robust change ${fmt(change != null && b?.scale ? change / b.scale : null, 2)} MAD units.</p></details>`;
+      return [name + " (" + unit + ")", display(k, a.value), display(k, b?.value), display(k, change, true), fmt(a.valid), pct(a.coverage), window2, quality + (paper && excluded ? " · " + excluded : "")];
+    });
+    const none = !keys.some((k) => e.stats[k].value != null);
+    return (none ? "<p>Insufficient signal. Check lighting, microphone permission and sensor contact. Repeat calibration in a new session.</p>" : "") + table(["Feature", "Mean", "Base", "Δ", "Valid s", "Coverage", "Window s", "Quality"], rows) + `<p>${e.stats.eye.value == null || r.version === 1 ? "Blink timing unavailable" : e.blinks.length + " blinks" + (e.blinks.length ? " (" + esc(e.blinks.join(", ")) + " ms)" : "")} · Noise floor ${fmt(e.noiseFloor)} dBFS · Quiet ${fmt(e.quiet_s)} s</p>` + (e.drift.length ? "<p>Recovery drift above three robust scales · " + esc(e.drift.join(", ")) + "</p>" : "") + (paper ? "" : info);
+  }
+  function responses(r) {
+    return table(["Task", "Prompt", "Response", "Outcome", "Latency s", "Familiarity"], r.events.filter((e) => e.options.length).map((e) => [e.type, e.prompt, e.answer, e.answer == null ? e.reason === "finished" ? "Unanswered" : e.reason : e.correct == null ? "Self-report" : e.correct ? "Correct" : "Incorrect", fmt(e.latency_s, 3), e.familiarity]));
+  }
+  function metadata(r) {
+    return `<p>${esc(r.protocol.name)} · ${esc(r.created)} · ${esc(r.source)} · algorithm ${esc(r.versions.algorithm)} · seed ${esc(r.seed ?? "unknown")}</p>
+ <p>${esc(r.errors.map((v) => typeof v === "string" ? v : JSON.stringify(v)).join(" · "))}</p>
+ <p>Changes use the selected personal reference. Coverage uses elapsed active time. Noise floor is the 10th percentile of sound levels. Quiet means below −55 dBFS. Head roll is image-plane geometry. Blink timing is approximate. Missing results stay blank.</p>
+ <p>Voluntary practice only. No prediction model is enabled. These observations cannot establish truth, intent, guilt, hidden knowledge or diagnosis.</p>
+ <pre>${esc(JSON.stringify(r.devices, null, 2))}</pre>` + table(["Active s", "Event", "Note"], r.timeline.map((m) => [fmt(m.t, 2), m.action, m.note]));
+  }
+  function printView(r) {
+    const label = r.source === "simulated" ? "SIMULATED" : "LIVE SOURCE";
+    html("print", `<div class="stamp">ARGUS · ${label}</div><h2>ARGUS / ${label} session</h2>${metadata(r)}<h2>Task responses</h2>${responses(r)}` + r.events.map((e) => `<section><h3>${label} · ${esc(e.type)} · ${fmt(e.start_s)} s + ${fmt(e.duration_s)} s · ${esc(e.reason)}</h3><p>${esc(e.prompt)} · ${esc(e.reference)} reference</p>${summary(r, e, e.reference, true)}</section>`).join(""));
+    document.title = "ARGUS-" + r.source + "-report";
+    window.print();
+    document.title = "ARGUS · Session studio";
+  }
+  var Replay = class {
+    r;
+    index = 0;
+    at = 0;
+    from = 0;
+    to = 0;
+    total;
+    timer = 0;
+    constructor(r) {
+      this.r = r;
+      const last = r.events.at(-1);
+      this.total = last.start_s + last.duration_s;
+      input("scrub").max = String(this.total);
+      html("channels", keys.map((k, i) => `<label><input type="checkbox" id="show${k}" ${i < 4 ? "checked" : ""}>${definitions[k][0]}</label>`).join(""));
+      $("channels").onchange = () => this.paint();
+      plots("replay");
+      text("events", "");
+      r.events.forEach((e, i) => $("events").append(btn(clock(e.start_s) + "  " + e.type + (e.attempt ? " · retry" : ""), () => {
+        this.stop();
+        this.select(i, true);
+      })));
+      html("answers", responses(r));
+      html("details", metadata(r));
+      $("ref").onchange = () => this.refresh();
+      click("full", () => {
+        this.from = 0;
+        this.to = this.total;
+        this.paint();
+      });
+      click("play", () => this.play());
+      input("scrub").oninput = () => this.seek(Number(value("scrub")));
+      this.select(0, true);
+    }
+    select(i, zoom) {
+      this.index = i;
+      const e = this.r.events[i];
+      if (zoom) {
+        this.at = this.from = e.start_s;
+        this.to = e.start_s + e.duration_s;
+      }
+      input("ref").value = e.reference;
+      Array.from($("events").children).forEach((el, j) => el.classList.toggle("active", i === j));
+      this.refresh();
+    }
+    refresh() {
+      const e = this.r.events[this.index];
+      text("selected", e.type + " · " + e.prompt);
+      html("summary", summary(this.r, e, value("ref")));
+      this.paint();
+    }
+    paint() {
+      text("pos", clock(this.at) + " / " + clock(this.total));
+      input("scrub").value = String(this.at);
+      draw("replay", this.r.samples, this.r.references[value("ref")], this.from, this.to, this.at, this.r.timeline.map((m) => m.t));
+    }
+    seek(t) {
+      this.at = Math.min(t, this.total);
+      if (t < this.from || t > this.to) {
+        this.from = 0;
+        this.to = this.total;
+      }
+      const i = Math.max(0, this.r.events.findLastIndex((e) => e.start_s <= t));
+      if (i !== this.index) this.select(i, false);
+      else this.paint();
+    }
+    stop() {
+      clearInterval(this.timer);
+      this.timer = 0;
+      text("play", "▶ Play");
+    }
+    play() {
+      if (this.timer) return this.stop();
+      if (this.at >= this.total) this.seek(0);
+      text("play", "Pause");
+      let then = performance.now();
+      this.timer = window.setInterval(() => {
+        const now2 = performance.now();
+        this.seek(this.at + (now2 - then) / 1e3 * Number(value("speed")));
+        then = now2;
+        if (this.at >= this.total) this.stop();
+      }, 80);
+    }
+  };
+
+  // src/builder.ts
+  function builder() {
+    let plan = preset("Standard");
+    const estimate2 = () => text("estimate", clock(duration(plan)) + " maximum · " + plan.steps.length + " steps");
+    function render() {
+      input("planName").value = plan.name;
+      text("editor", "");
+      plan.steps.forEach((s2, i) => {
+        const row = document.createElement("article");
+        row.className = "edit";
+        const pinned = ["quiet", "speech", "recovery"].includes(s2.type);
+        const option = (v, cur) => `<option ${v === cur ? "selected" : ""}>${esc(v)}</option>`;
+        row.innerHTML = `<div class="row"><strong>${i + 1} · ${s2.type}</strong><input class="prompt" aria-label="Prompt ${i + 1}" data-k="prompt" maxlength="200" value="${esc(s2.prompt)}"><label>Seconds<input data-k="seconds" type="number" min="2" max="300" value="${s2.seconds}"></label></div>
+ <details ${s2.options.length ? "open" : ""}><summary>Choices & rules · ${esc(s2.id)}</summary><div class="row">
+ ${s2.options.length ? ' <label>Choices (use |)<input data-k="options" value="' + esc(s2.options.join("|")) + '"></label>' : ""}
+ ${s2.correct ? '<label>Correct<input data-k="correct" value="' + esc(s2.correct) + '"></label>' : ""}
+ <label>Marker<input data-k="marker" maxlength="48" value="${esc(s2.marker)}"></label>
+ ${pinned ? "" : `<label>Baseline<select data-k="reference">${["quiet", "speech"].map((v) => option(v, s2.reference)).join("")}</select></label><label>On skip<select data-k="onSkip"><option value="">Next</option>${plan.steps.slice(i + 1).map((t) => option(t.id, s2.onSkip)).join("")}</select></label>`}</div></details>`;
+        row.querySelectorAll("[data-k]").forEach((el) => el.oninput = () => {
+          const key2 = el.dataset.k;
+          Object.assign(s2, { [key2]: key2 === "seconds" ? Number(el.value) : key2 === "options" ? el.value.split("|").map((x) => x.trim()) : el.value });
+          estimate2();
+        });
+        if (!pinned) {
+          const controls2 = document.createElement("div");
+          controls2.className = "row";
+          const move = (j) => {
+            plan.steps.splice(i, 1);
+            plan.steps.splice(j, 0, s2);
+            render();
+          };
+          if (i > 2) controls2.append(btn("↑ Move up", () => move(i - 1)));
+          if (i < plan.steps.length - 2) controls2.append(btn("↓ Move down", () => move(i + 1)));
+          controls2.append(btn("Duplicate", () => {
+            plan.steps.splice(i + 1, 0, { ...structuredClone(s2), id: newId() });
+            render();
+          }), btn("Remove", () => {
+            plan.steps.splice(i, 1);
+            for (const q of plan.steps) if (q.onSkip === s2.id) q.onSkip = "";
+            render();
+          }));
+          row.append(controls2);
+        }
+        $("editor").append(row);
+      });
+      estimate2();
+    }
+    function newId() {
+      return "s" + crypto.getRandomValues(new Uint32Array(1))[0];
+    }
+    html("kind", types.slice(2, -1).map((s2) => "<option>" + s2 + "</option>").join(""));
+    click("add", () => {
+      plan.steps.splice(-1, 0, make(value("kind"), newId()));
+      render();
+    });
+    $("templates").onchange = () => {
+      plan = preset(value("templates"));
+      render();
+    };
+    input("planName").oninput = () => plan.name = value("planName");
+    render();
+    return { get: () => validate(plan), load: (p) => {
+      plan = validate(p);
+      input("templates").value = "";
+      render();
+    } };
+  }
+
+  // src/vault.ts
+  var enc = new TextEncoder();
+  var prefix = "sentorin:argus:2:";
+  var base64 = (b) => {
+    let s2 = "";
+    for (let i = 0; i < b.length; i += 8192) s2 += String.fromCharCode(...b.subarray(i, i + 8192));
+    return btoa(s2);
+  };
+  var bytes = (s2) => Uint8Array.from(atob(s2), (c) => c.charCodeAt(0));
+  async function key(pass, salt) {
+    demand(pass.length >= 12, "Use at least 12 characters.");
+    const raw = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 6e5, hash: "SHA-256" }, raw, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function seal(pass, id, r, days, valid) {
+    demand(r.source === "simulated" || r.consented?.persist, "Saving was not authorized.");
+    demand(/^[a-z0-9_-]{1,32}$/i.test(id), "Use a short participant code.");
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const name = prefix + crypto.randomUUID(), until = Date.now() + 864e5 * days;
+    const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode(name + until) }, await key(pass, salt), enc.encode(JSON.stringify({ id, r })));
+    if (valid()) localStorage.setItem(name, JSON.stringify({ until, salt: base64(salt), iv: base64(iv), data: base64(new Uint8Array(data)) }));
+  }
+  function purge() {
+    for (const name of Object.keys(localStorage).filter((n) => n.startsWith(prefix))) {
+      try {
+        if (JSON.parse(localStorage[name]).until <= Date.now()) localStorage.removeItem(name);
+      } catch {
+      }
+    }
+  }
+  async function unlock(pass) {
+    purge();
+    const list = [];
+    for (const name of Object.keys(localStorage).filter((n) => n.startsWith(prefix))) {
+      try {
+        const { until, salt, iv, data } = JSON.parse(localStorage[name]);
+        const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(iv), additionalData: enc.encode(name + until) }, await key(pass, bytes(salt)), bytes(data));
+        const { id, r } = JSON.parse(new TextDecoder().decode(raw));
+        list.push({ name, id, r: importReport(r), until });
+      } catch {
+      }
+    }
+    return list;
+  }
+
+  // src/ui.ts
+  var editor = builder();
+  var modal = $("modal");
+  var video = $("video");
+  var s;
+  var cap;
+  var timer = 0;
+  var generation = 0;
+  var page = "home";
+  var playback;
+  var saved = [];
+  var previous;
+  var now = () => performance.now();
+  var warn = (msg = "") => {
+    text("alert", msg);
+    $("alert").hidden = !msg;
+  };
+  var check = (fn) => {
+    try {
+      warn();
+      fn();
+    } catch (e) {
+      warn(e.message);
+      window.scrollTo(0, 0);
+    }
+  };
+  var show = (id, on) => $(id).hidden = !on;
+  function go(id) {
+    if (id !== "history") lock();
+    page = id;
+    warn();
+    document.body.classList.remove("focus");
+    document.querySelectorAll("main>section").forEach((el) => show(el.id, el.id === id));
+    document.querySelectorAll("[data-go]").forEach((el) => el.classList.toggle("active", el.getAttribute("data-go") === id));
+    show("nav", !["console", "review"].includes(id));
+    text("status", "Local only");
+    window.scrollTo(0, 0);
+  }
+  function ask(title, fields, label, fn) {
+    text("modalTitle", title);
+    html("fields", fields);
+    text("submit", label);
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      modal.close();
+      check(fn);
+      text("fields", "");
+    };
+    modal.showModal();
+  }
+  click("cancel", () => modal.close());
+  modal.onclose = () => {
+    text("fields", "");
+    $("form").onsubmit = null;
+  };
+  function download(name, obj) {
+    const a = document.createElement("a"), plain = typeof obj === "string";
+    a.href = URL.createObjectURL(new Blob([plain ? obj : JSON.stringify(obj)], { type: plain ? "text/csv" : "application/json" }));
+    a.download = "ARGUS-" + name + (plain ? ".csv" : ".json");
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1e3);
+  }
+  function load(plan) {
+    const file = input("file");
+    file.value = "";
+    const rev = generation;
+    file.onchange = async () => {
+      const f = file.files?.[0];
+      if (!f) return;
+      try {
+        if (f.size > (plan ? 64e3 : 2e7)) throw Error("File too large.");
+        const raw = await f.text();
+        if (rev !== generation || page !== (plan ? "builder" : "home")) return;
+        const doc = JSON.parse(raw);
+        if (plan) editor.load(doc);
+        else review(importReport(doc), true);
+      } catch (e) {
+        warn("Import rejected. " + e.message);
+      } finally {
+        file.value = "";
+      }
+    };
+    file.click();
+  }
+  document.querySelectorAll("[data-go]").forEach((el) => el.onclick = () => {
+    s = void 0;
+    go(el.dataset.go);
+  });
+  click("loadPlan", () => load(true));
+  click("import", () => load(false));
+  click("savePlan", () => check(() => download("protocol", editor.get())));
+  click("preview", () => check(() => ask("Protocol preview", table(["Step", "Prompt", "Seconds", "Skip to"], editor.get().steps.map((a) => [a.type, a.prompt, a.seconds, a.onSkip || "Next"])), "Done", () => {
+  })));
+  click("simulate", () => check(() => demo(editor.get())));
+  click("usePlan", () => check(() => setup(editor.get())));
+  click("live", () => setup());
+  click("practice", () => demo(preset("Practice")));
+  click("start", () => demo(preset("Short demo")));
+  function session(p) {
+    generation++;
+    return new Session(p, crypto.getRandomValues(new Uint32Array(1))[0]);
+  }
+  function demo(p) {
+    s = session(p);
+    go("console");
+    s.begin(now());
+    run();
+  }
+  function setup(p) {
+    go("consent");
+    const plans = [preset("Standard"), preset("Practice"), preset("Short demo")];
+    if (p) plans.unshift(p);
+    html("protocol", plans.map((x, i) => `<option value="${i}">${esc(x.name)} · ${x.steps.reduce((t, v) => t + v.seconds, 0)} s</option>`).join(""));
+    function choose() {
+      s = session(plans[Number(value("protocol"))]);
+      s.setup();
+    }
+    choose();
+    $("protocol").onchange = choose;
+    input("camera").checked = service;
+    input("camera").disabled = !service;
+    input("serial").disabled = !serial;
+    input("words").disabled = !service;
+    for (const id of ["words", "agree", "persist", "serial"]) input(id).checked = false;
+    input("mic").checked = true;
+    input("grant").disabled = true;
+    text("support", service ? "Use one participant in even light." : "Launch Start-Argus.cmd for the camera and speech processor.");
+  }
+  $("consent").onchange = (e) => {
+    if (e.target !== $("agree")) input("agree").checked = false;
+    input("words").disabled = !service || !checked("mic");
+    if (input("words").disabled) input("words").checked = false;
+    input("grant").disabled = !checked("agree") || !["mic", "camera", "serial"].some(checked);
+  };
+  click("grant", () => connect());
+  async function connect() {
+    if (!s || !checked("agree") || document.hidden) return;
+    const scope = { mic: checked("mic"), serial: checked("serial"), camera: checked("camera"), persist: checked("persist"), transcribe: checked("words"), at: (/* @__PURE__ */ new Date()).toISOString() };
+    s.grant(scope);
+    go("console");
+    const c = cap = new Capture(scope, video);
+    text("status", "LIVE · Requesting access");
+    text("phase", "DEVICE CHECK");
+    text("task", "Connecting devices");
+    text("guide", "Allow access to selected inputs.");
+    text("time", "");
+    text("weak", "");
+    text("choices", "");
+    text("deviceWarning", "");
+    text("elapsed", "");
+    plots("plots");
+    controls(false);
+    show("video", scope.camera);
+    await c.open(Number(value("fps")));
+    if (c !== cap || !s || !c.active) return;
+    if (document.hidden) return clear();
+    s.ready(c.available);
+    text("status", c.available ? "LIVE · Capture active" : "Devices off");
+    text("task", c.available ? "Check your signals" : "No available inputs");
+    text("guide", "Check framing, speak briefly and hold the sensor still. You can continue with available inputs.");
+    text("deviceWarning", c.errors.join(" · "));
+    $("choices").append(btn("Retry setup", () => {
+      const p = s.protocol;
+      clear();
+      setup(p);
+    }));
+    if (!c.available) {
+      c.stop();
+      return;
+    }
+    $("choices").append(btn("Begin session", () => {
+      clearInterval(timer);
+      s.begin(now());
+      c.resetWindow();
+      run();
+    }, "primary"));
+    const preview = [];
+    timer = window.setInterval(() => {
+      if (c !== cap) return;
+      const t = (now() - c.started) / 1e3;
+      preview.push(c.read(t, now()));
+      if (preview.length > 200) preview.shift();
+      draw("plots", preview, {}, t - 20, t, t);
+      text("deviceWarning", c.errors.join(" · "));
+      text("weak", Object.entries(c.diagnostics).filter(([k]) => ["camera", "mic"].includes(k)).map(([k, d]) => k + " · " + (d.frameRate ? fmt(d.frameRate) + " fps" : d.sampleRate + " Hz")).join("  /  "));
+    }, 100);
+  }
+  function controls(running) {
+    for (const k of ["pause", "skip", "note", "finish", "participant"]) show(k, running);
+    text("erase", s?.source === "simulated" ? "Clear demo" : "Withdraw & clear");
+  }
+  function run() {
+    plots("plots");
+    controls(true);
+    show("video", false);
+    text("deviceWarning", "");
+    text("status", cap ? "LIVE · Capture active" : "SIMULATED · Devices off");
+    present();
+    timer = window.setInterval(tick, 100);
+  }
+  function present() {
+    if (!s) return;
+    const a = s.current;
+    const paused = s.state === "paused";
+    text("pause", paused ? "Resume" : "Pause");
+    input("skip").disabled = paused;
+    input("note").disabled = paused;
+    text("phase", `${s.index + 1} / ${s.order.length} · ${a.type.toUpperCase()}${s.attempt ? " · RETRY" : ""}`);
+    text("task", paused ? "Session paused" : a.prompt);
+    text("guide", paused ? "Timing and logging paused. Live inputs stay active for preview." : a.type === "cue" ? "Remember this item for later." : a.options.length ? "Choose one response before time runs out." : "Follow the prompt until the timer ends.");
+    text("weak", "");
+    text("choices", "");
+    if (!paused && s.answer == null) for (const v of a.options) $("choices").append(btn(v, () => {
+      s?.respond(v, now());
+      if (s?.answer != null) answered();
+    }));
+    if (s.answer != null && !paused) answered();
+    paint();
+  }
+  function answered() {
+    text("choices", "");
+    text("guide", "Response recorded. Wait for the next prompt.");
+    if (s?.current.type === "recognition" && s.familiarity == null) {
+      text("guide", "Optional familiarity · 1 unfamiliar to 5 very familiar");
+      for (let i = 1; i <= 5; i++) $("choices").append(btn(String(i), () => {
+        if (s?.state === "running") {
+          s.update(now());
+          s.familiarity = i;
+          s.mark("familiarity", String(i));
+          answered();
+        }
+      }));
+    }
+  }
+  function paint() {
+    if (!s) return;
+    const t = s.t;
+    const step = s.current;
+    text("elapsed", clock(t) + " elapsed");
+    text("time", clock(Math.ceil(Math.max(0, step.seconds - s.elapsed))));
+    $("progress").value = Math.min(1, s.elapsed / step.seconds);
+    if (cap) text("deviceWarning", cap.errors.join(" · "));
+    draw("plots", s.samples.slice(-205), s.references[step.reference], t - 20, t, t, s.timeline.map((m) => m.t));
+  }
+  function tick() {
+    if (!s || s.state !== "running") return;
+    const at = now();
+    s.update(at);
+    const k = s.current.type;
+    if (s.source === "simulated") s.record(simulated(s.t, k === "speech", ["arithmetic", "challenge", "recognition"].includes(k)));
+    else if (cap?.active) s.record(cap.read(s.t, at));
+    if (cap && !cap.available) {
+      s.errors.push("All devices disconnected. Restart explicitly.");
+      return finish("ended");
+    }
+    paint();
+    if (s.elapsed >= s.current.seconds - 1e-5) finish("finished");
+  }
+  function finish(reason) {
+    if (!s) return;
+    s.finish(now(), reason);
+    if (s.state === "review") return end();
+    if (s.state !== "calibration") return present();
+    controls(false);
+    document.body.classList.remove("focus");
+    text("participant", "Participant view");
+    text("choices", "");
+    const weak = [...new Set(s.weak.map((k) => definitions[k][6]))].join(" + ");
+    text("task", "Check calibration");
+    text("guide", "Successful references are locked. Repeat only weak measurements or continue with gaps.");
+    const stats = s.events.at(-1).stats;
+    html("weak", table(["Feature", "Valid", "Coverage", "Status"], keys.filter((k) => s.consented?.[definitions[k][6]]).map((k) => [definitions[k][0], fmt(stats[k].valid) + " s", pct(stats[k].coverage), stats[k].reason || "Ready"])));
+    show("video", weak.includes("camera"));
+    for (const action of ["retry", "extend", "continue", "end"]) $("choices").append(btn({ retry: "Retry " + weak, extend: "Retry + 15 s", continue: "Continue", end: "End & review" }[action], () => {
+      s.decide(now(), action);
+      if (action === "end") return end();
+      cap?.resetWindow();
+      controls(true);
+      show("video", false);
+      present();
+    }, action === "retry" ? "primary" : ""));
+  }
+  click("pause", () => {
+    if (s?.state === "running") s.pause(now());
+    else if (s?.state === "paused") {
+      cap?.resetWindow();
+      s.resume(now());
+    }
+    present();
+  });
+  click("skip", () => finish("skipped"));
+  click("finish", () => finish("ended"));
+  click("erase", clear);
+  click("participant", () => {
+    const focus = document.body.classList.toggle("focus");
+    text("participant", focus ? "Operator view" : "Participant view");
+    paint();
+  });
+  click("note", () => {
+    const target = $("weak");
+    if ($("annotation")) return;
+    html("weak", '<label>Note (no names) <input id="annotation" maxlength="100"></label>');
+    target.append(btn("Add marker", () => {
+      if (s?.state === "running") {
+        s.update(now());
+        s.mark("note", value("annotation"));
+        text("weak", "Marker added");
+      }
+    }));
+    input("annotation").focus();
+  });
+  function release() {
+    generation++;
+    clearInterval(timer);
+    cap?.stop();
+    cap = void 0;
+    video.srcObject = null;
+    show("video", false);
+    text("participant", "Participant view");
+  }
+  function end() {
+    if (!s) return;
+    if (cap) {
+      s.errors.push(...cap.errors);
+      s.devices = { ...structuredClone(cap.diagnostics), rig: value("rig").trim() };
+      if (s.consented?.transcribe) {
+        const w = cap.words;
+        const interrupted = s.timeline.some((m) => ["pause", "retry", "extend"].includes(m.action));
+        s.devices.speech = { wordTimes: w, clock: "seconds since speech processor start, including setup", wordCount: w.length, fillers: w.filter((x) => x.filler).length, rateWpm: w.length > 1 ? 60 * w.length / (w.at(-1).end - w[0].start) : null, pauses: w.slice(1).map((v, i) => v.start - w[i].end).filter((n) => n >= 0.5), timingLimited: interrupted || cap.diagnostics.droppedAudio > 0 };
+      }
+    }
+    release();
+    review(s.report(), false);
+  }
+  function review(r, replay) {
+    go("review");
+    text("status", (replay ? "REPLAY" : "REVIEW") + " · " + r.source.toUpperCase());
+    text("reviewSource", (replay ? "IMPORTED / " : "") + r.source.toUpperCase() + " · DEVICES OFF");
+    const ok = r.source === "simulated" || !!r.consented?.persist;
+    for (const id of ["csv", "json", "pdf", "save"]) show(id, ok);
+    if (!ok) warn("Memory-only review. Saving and export were not authorized.");
+    playback = new Replay(r);
+  }
+  function clear() {
+    release();
+    s?.withdraw();
+    s = void 0;
+    playback?.stop();
+    playback = void 0;
+    if (modal.open) modal.close();
+    for (const id of ["plots", "task", "guide", "weak", "deviceWarning", "choices", "events", "replay", "summary", "answers", "details", "print", "fields", "reviewSource", "selected", "channels", "phase", "elapsed", "time", "pos", "protocol"]) text(id, "");
+    for (const id of ["play", "full"]) $(id).onclick = null;
+    $("channels").onchange = $("ref").onchange = null;
+    $("scrub").oninput = null;
+    input("agree").checked = false;
+    input("rig").value = "";
+    input("file").value = "";
+    go("home");
+  }
+  click("clear", clear);
+  window.addEventListener("pagehide", clear);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) return;
+    if (page === "history") lock();
+    if (!cap || !s) return;
+    if (["paused", "running", "calibration"].includes(s.state)) {
+      s.errors.push("Window hidden. Capture stopped.");
+      if (s.state === "calibration") {
+        s.decide(now(), "end");
+        end();
+      } else finish("ended");
+    } else clear();
+  });
+  click("json", () => {
+    const r = playback.r;
+    download(r.source + "-" + Date.now(), r);
+  });
+  click("csv", () => {
+    const r = playback.r;
+    download(r.source + "-" + Date.now(), csv(r, checked("compat")));
+  });
+  click("pdf", () => printView(playback.r));
+  click("save", () => ask("Save encrypted copy", '<p>Use a pseudonymous code and a unique passphrase of at least 12 characters. This browser profile stores the encrypted report.</p><label>Code <input required id="code" maxlength="32"></label><label>Passphrase <input id="secret" type="password" autocomplete="new-password" required minlength="12"></label>', "Encrypt & save", () => {
+    const rev = generation;
+    seal(value("secret"), value("code"), playback.r, Number(value("retention")), () => generation === rev).then(() => {
+      if (rev === generation) warn("Encrypted copy saved in this browser profile.");
+    }).catch(() => {
+      if (rev === generation) warn("Could not save. Check code, passphrase and local storage space.");
+    });
+  }));
+  function lock() {
+    generation++;
+    saved = [];
+    previous = void 0;
+    text("saved", "");
+    text("comparison", "");
+    input("password").value = "";
+    input("search").value = "";
+  }
+  click("lock", lock);
+  $("unlock").onsubmit = async (e) => {
+    e.preventDefault();
+    const pass = value("password");
+    lock();
+    const rev = generation;
+    text("saved", "Unlocking…");
+    try {
+      const result = await unlock(pass);
+      if (rev !== generation) return;
+      saved = result;
+      renderSaved();
+    } catch {
+      warn("Storage unavailable. Use memory-only mode.");
+    }
+  };
+  function renderSaved() {
+    const list = saved.filter((z) => z.r.source === value("sourceFilter") && [z.id, z.r.created, z.r.protocol.name].join(" ").toLowerCase().includes(value("search").toLowerCase()));
+    text("saved", list.length ? "" : "No matching reports unlocked. Check the passphrase and source filter.");
+    for (const item of list) {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.textContent = item.id + " · " + item.r.protocol.name + " · " + item.r.created + " · expires " + new Date(item.until).toLocaleDateString();
+      row.append(btn("Replay", () => review(item.r, true)), btn("Compare", () => check(() => {
+        if (!previous) {
+          previous = item.r;
+          text("comparison", "Select another compatible session.");
+          return;
+        }
+        const a = previous;
+        previous = void 0;
+        text("comparison", "Change in signed differences · second minus first. " + (compare(item.r, a).join(" / ") || "No matching valid events."));
+      })), btn("Delete", () => ask("Delete saved copy?", "This removes this encrypted report from the browser.", "Delete", () => {
+        localStorage.removeItem(item.name);
+        saved = saved.filter((x) => x !== item);
+        previous = void 0;
+        text("comparison", "");
+        renderSaved();
+      }), "danger"));
+      $("saved").append(row);
+    }
+  }
+  $("search").oninput = renderSaved;
+  $("sourceFilter").onchange = () => {
+    previous = void 0;
+    text("comparison", "");
+    renderSaved();
+  };
+  $("contrast").onchange = () => document.body.classList.toggle("contrast", checked("contrast"));
+  $("motion").onchange = () => document.body.classList.toggle("reduce", checked("motion"));
+  text("diagnostics", (service ? "Local launcher session" : "Standalone mode") + " · " + (navigator.mediaDevices ? "Browser media API present" : "No media API") + " · " + (serial ? "Web Serial present" : "No Web Serial") + ". Device permissions are checked only after consent.");
+  try {
+    purge();
+  } catch {
+  }
+  var paths = ["M3 6h12v12H3z M15 10l6-4v12l-6-4", "M3 6h18M3 12h18M3 18h18M7 3v6M16 9v6M10 15v6", "M3 12a9 9 0 1 1 3 7M3 5v7h7M12 7v6l4 2"];
+  document.querySelectorAll(".icon").forEach((el, i) => el.innerHTML = `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg>`);
+  var off = 0;
+  var ring = preset("Short demo").steps.map((a, i) => {
+    const n = a.seconds * 100 / 35;
+    const d = `<circle cx="115" cy="115" r="90" fill="none" stroke="${["#66dfc4", "#88baf9", "#efbd79", "#b999ed", "#7897dc", "#56b8b3"][i]}" stroke-width="8" pathLength="100" stroke-dasharray="${n - 1} 100" stroke-dashoffset="${-off}" transform="rotate(-90 115 115)"/>`;
+    off += n;
+    return d;
+  }).join("");
+  html("dial", `<svg viewBox="0 0 230 230" aria-label="35 seconds, six steps"><circle cx="115" cy="115" r="104" stroke="#537589" stroke-width="5" fill="none" pathLength="120" stroke-dasharray=".23 .77"/>${ring}<circle cx="115" cy="115" r="76" stroke="#355365" fill="#102437"/><g text-anchor="middle" fill="#a3c2d4" font-size="10" letter-spacing="2"><text x="115" y="85">DURATION</text><text x="115" y="131" fill="#f0fbff" font-size="40" font-weight="600" letter-spacing="-1">00:35</text><text x="115" y="156">6 STEPS</text></g></svg>`);
+  go("home");
+})();
+</script></body></html>

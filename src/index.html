@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARGUS · Session studio</title><style>/*style*/</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#63e2c6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"><path d="M3 21h7l5-13 7 24 5-16 3 5h7"/><path d="M8 10A16 16 0 0 1 34 13M6 28a16 16 0 0 0 26 2" opacity=".52"/></svg>ARGUS</div>
+<nav id="nav"><button data-go="home">Home</button><button data-go="builder">Session builder</button><button data-go="history">History</button><button data-go="settings">Settings</button></nav>
+<div id="status">Local only</div></div></header>
+<main class="wrap">
+<div id="alert" role="alert" hidden></div>
+<section id="home">
+<div class="row spread heading"><div><small>SESSION STUDIO &nbsp; / &nbsp; 02</small><h1>Start a session</h1></div><button id="import">↥ &nbsp; Import report</button></div>
+<div class="hero"><div><div class="tag">SIMULATED &nbsp; / &nbsp; NO DEVICES</div><h2>Take a guided tour</h2>
+<p>Try a memory cue and a timed calculation, then replay the signals alongside your answers. No equipment or account required.</p>
+<div class="row"><button class="primary" id="start">▶ &nbsp; Run demo</button><button id="practice">Practice session</button></div></div><div id="dial"></div></div>
+<div class="grid3">
+<button class="tile" id="live"><span class="icon"></span><strong>Set up live devices ↗</strong><span>Choose inputs and check signal quality before you begin.</span></button>
+<button class="tile" data-go="builder"><span class="icon"></span><strong>Build a session ↗</strong><span>Edit prompts, timing, choices and skip rules.</span></button>
+<button class="tile" data-go="history"><span class="icon"></span><strong>Review history ↗</strong><span>Unlock saved reports or compare two sessions.</span></button>
+</div>
+<footer>For voluntary practice only. Measurements cannot determine truth, intent, guilt or hidden knowledge. No medical, investigative or employment use.</footer>
+</section>
+<section id="consent" hidden>
+<div class="heading"><small>LIVE SETUP &nbsp; / &nbsp; 01</small><h1>Consent & devices</h1></div>
+<div class="cols"><article><h2>Choose inputs</h2><p id="support"></p>
+<label><input id="mic" type="checkbox" checked> Microphone · sound level and speech activity</label>
+<label><input id="camera" type="checkbox"> Camera · eye, mouth and head geometry</label>
+<label><input id="serial" type="checkbox"> USB bridge · pulse and movement</label>
+<label><input id="words" type="checkbox"> Local English word timing · optional model</label>
+<label><input id="persist" type="checkbox"> Allow derived exports and encrypted saving</label>
+<label>Protocol <select id="protocol"></select></label>
+<label>Camera target <select id="fps"><option>30</option><option>60</option></select> fps</label>
+<label>Equipment ID <input id="rig" maxlength="24" placeholder="Optional, e.g. rig-01"></label></article>
+<article><h2>Participant agreement</h2><p>Processing stays on this computer. Camera frames and audio are processed in memory. No raw recordings or transcripts are saved. If selected, the local speech engine processes words to calculate timing.</p>
+<p>You may withdraw at any time. This stops capture and discards the unsaved session. Earlier exports and explicitly saved copies remain. Hiding this window stops live capture.</p>
+<p>Use for voluntary practice only. No covert monitoring, screening, diagnosis or legal decisions.</p>
+<label><input type="checkbox" id="agree"> I consent to these inputs and retention choices.</label>
+<div class="row"><button id="grant" class="primary" disabled>Check devices</button><button data-go="home">Cancel</button></div></article></div>
+</section>
+<section id="console" hidden>
+<div class="row toolbar"><button id="pause">Pause</button><button id="skip">Skip</button><button id="note">Annotate</button><button id="participant">Participant view</button><button id="finish">End & review</button><button id="erase" class="danger">Withdraw & clear</button></div>
+<div class="consolegrid"><article id="prompt"><div class="row spread"><small id="phase"></small><b id="time"></b></div><progress id="progress" max="1" value="0"></progress>
+<h2 id="task" aria-live="polite"></h2><p id="guide"></p><div id="choices" class="row"></div><div id="weak"></div>
+<video id="video" playsinline muted hidden></video><p id="deviceWarning" role="status"></p></article><article id="liveCharts"><div class="row spread"><h3>Signal monitor</h3><small id="elapsed"></small></div><div id="plots"></div></article></div>
+</section>
+<section id="builder" hidden>
+<div class="row spread heading"><div><small>PROTOCOLS &nbsp; / &nbsp; VERSION 2</small><h1>Session builder</h1></div><div class="row"><button id="loadPlan">Import</button><button id="savePlan">Export</button><button id="preview">Preview</button><button id="simulate">Simulate</button><button class="primary" id="usePlan">Set up live</button></div></div>
+<article><div class="row"><select id="templates" aria-label="Template"><option>Standard</option><option>Short demo</option><option>Practice</option></select><label>Name <input id="planName" maxlength="50"></label><span id="estimate"></span></div><p>Inputs optional. Live capture requires one selected device. Skips go to the next step unless a target is set. Changes stay in memory until exported.</p></article>
+<div id="editor"></div><div class="row"><select id="kind" aria-label="New step type"></select><button id="add">＋ Add before recovery</button></div>
+</section>
+<section id="review" hidden>
+<div class="row spread heading"><div><small id="reviewSource"></small><h1>Session review</h1></div><div class="row"><button id="json">JSON</button><button id="csv">Event CSV</button><button id="pdf">Print / PDF</button><button id="save" class="primary">Save privately</button><button id="clear" class="danger">Clear & exit</button></div></div>
+<div class="row" id="tools"><button id="play">▶ Play</button><select id="speed" aria-label="Playback speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>×<input aria-label="Playback position" type="range" min="0" step=".1" id="scrub"><b id="pos"></b><button id="full">Full timeline</button></div>
+<div class="reviewgrid"><article><h3>Events</h3><div id="events"></div></article><article><div class="row" id="channels"></div><div id="replay"></div></article></div>
+<article><div class="row spread"><h2 id="selected"></h2><label>Compare with <select id="ref"><option value="quiet">Quiet rest</option><option value="speech">Neutral speech</option></select></label></div><div id="summary"></div></article>
+<article><h2>Task responses</h2><div id="answers"></div></article>
+<article><h2>Session details</h2><div id="details"></div></article>
+</section>
+<section id="history" hidden><div class="heading"><small>PRIVATE STORAGE</small><h1>Saved sessions</h1></div><article><p>Unlock reports saved in this browser profile. Use a personal Windows account. Expired entries are removed on the next visit. Forgotten passphrases cannot be recovered.</p>
+<form class="row" id="unlock"><input type="password" aria-label="History passphrase" id="password" autocomplete="off" placeholder="Passphrase"><button class="primary">Unlock</button><button type="button" id="lock">Lock</button></form>
+<div class="row"><input id="search" placeholder="Code, date or protocol" aria-label="Search history"><select id="sourceFilter" aria-label="History source"><option>live</option><option>simulated</option></select></div>
+<div id="saved"></div><div id="comparison"></div></article></section>
+<section id="settings" hidden><div class="heading"><small>LOCAL WORKSPACE</small><h1>Settings</h1></div>
+<div class="cols"><article><h2>Display & export</h2><label><input type="checkbox" id="contrast"> High contrast</label><label><input type="checkbox" id="motion"> Reduce motion</label><label><input type="checkbox" id="compat"> Use v0.1 CSV columns</label><label>Keep new private saves for <select id="retention"><option>1</option><option>7</option><option>30</option><option>90</option></select> days</label><p>Preferences last until this window closes. Reports stay in memory until you explicitly save or export.</p></article>
+<article><h2>Diagnostics</h2><p id="diagnostics"></p><p>Local English speech timing requires Vosk and an installed model. Enable separately during consent. Voice activity works without transcription.</p><p>SpO₂ requires calibrated red and IR data and reference validation. PRV needs validated beat timing and window lengths. Predictive models are disabled pending validation.</p></article></div></section>
+</main>
+<div id="print"></div><input hidden type="file" id="file" accept=".json">
+<dialog id="modal"><form id="form"><h2 id="modalTitle"></h2><div id="fields"></div><div class="row"><button class="primary" id="submit">Confirm</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<script>/*app*/</script></body></html>
