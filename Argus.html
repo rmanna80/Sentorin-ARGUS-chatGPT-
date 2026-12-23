@@ -1132,7 +1132,7 @@ body.contrast {
           drift.push(k);
         if (ref && reason === "finished" && this.references[ref][k]?.value == null) {
           this.references[ref][k] = stats[k];
-          if (stats[k].value == null && this.consented?.[definitions[k][6]])
+          if (k !== "voice" && stats[k].value == null && this.consented?.[definitions[k][6]])
             this.weak.push(k);
         }
       }

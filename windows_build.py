@@ -127,7 +127,11 @@ def bundle():
             if f.is_file() and f.suffix != ".pyc":
                 z.write(f, "ARGUS/" + f.relative_to(BUILD).as_posix())
         for name in (*FILES, "Install-Argus.cmd", "Uninstall-Argus.cmd", "install.py"):
-            if name != "runtime":
+            if name.endswith(".cmd"):
+                z.writestr(
+                    "ARGUS/" + name, (BASE / name).read_text().replace("\n", "\r\n")
+                )
+            elif name != "runtime":
                 z.write(BASE / name, "ARGUS/" + name)
     with zipfile.ZipFile(target) as z:
         assert z.testzip() is None

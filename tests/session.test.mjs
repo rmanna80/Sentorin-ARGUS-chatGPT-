@@ -86,3 +86,21 @@ test("protocol validation, order and pause", () => {
   s.finish(6100, "ended");
   assert.equal(s.events[0].duration_s, 2);
 });
+test("missing VAD cannot trigger a microphone retry with healthy levels", () => {
+  const s = new Session(preset("Short demo"), 33);
+  s.setup();
+  s.grant({ mic: true, camera: false, serial: false });
+  s.ready(true);
+  s.begin(0);
+  for (let i = 1; i <= 60; i++)
+    s.record({
+      t: i / 10,
+      audio: -30,
+      reasons: { voice: "Voice detector unavailable" },
+      starts: {},
+    });
+  s.finish(6000);
+  assert.equal(s.references.quiet.voice.value, null);
+  assert.equal(s.references.quiet.audio.value, -30);
+  assert.equal(s.current.type, "speech");
+});

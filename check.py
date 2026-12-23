@@ -149,7 +149,10 @@ try:
         page.check("#agree")
         page.click("#grant")
         page.get_by_text("Begin session", exact=True).click()
-        page.get_by_text("Retry camera", exact=True).wait_for(timeout=10000)
+        page.get_by_text("Check calibration", exact=True).wait_for(timeout=12000)
+        assert page.get_by_text("Retry camera", exact=True).is_visible(), (
+            page.inner_text("#prompt")
+        )
         page.get_by_text("Retry camera", exact=True).click()
         page.wait_for_timeout(350)
         page.click("#erase")
@@ -168,7 +171,10 @@ try:
         page.check("#agree")
         page.click("#grant")
         page.get_by_text("Begin session", exact=True).click()
-        page.get_by_text("Retry camera", exact=True).wait_for(timeout=10000)
+        page.get_by_text("Check calibration", exact=True).wait_for(timeout=12000)
+        assert page.get_by_text("Retry camera", exact=True).is_visible(), (
+            page.inner_text("#prompt")
+        )
         page.get_by_text("Retry camera", exact=True).click()
         page.wait_for_timeout(1300)
         page.click("#finish")
@@ -226,6 +232,84 @@ try:
             page.click("#erase")
         print(
             "Session builder, pause/resume, skip, focus mode and ten start/stop cycles passed",
+            flush=True,
+        )
+        page.click("#live")
+        page.select_option("#protocol", "2")
+        page.check("#persist")
+        page.check("#agree")
+        page.click("#grant")
+        page.get_by_text("Begin session", exact=True).click()
+        page.get_by_text("Check calibration", exact=True).wait_for(timeout=12000)
+        assert page.get_by_text("Retry camera", exact=True).is_visible(), (
+            page.inner_text("#prompt")
+        )
+        real_process = app.process
+        app.process = lambda mesh, jpeg: dict(count=1, eye=0.31, mouth=0.06, pose=1.0)
+        try:
+            page.get_by_text("Retry camera", exact=True).click()
+            page.wait_for_selector("#review", timeout=44000)
+        finally:
+            app.process = real_process
+        recovered = json.loads(download(page, "#json"))
+        q = recovered["references"]["quiet"]
+        assert q["audio"]["end"] <= recovered["events"][0]["duration_s"]
+        assert q["eye"]["start"] >= recovered["events"][1]["start_s"]
+        assert all(e["stats"]["hr"]["value"] is None for e in recovered["events"])
+        assert recovered["events"][-1]["type"] == "recovery"
+        assert page.evaluate("testStreams.every(s=>!s.active)")
+        print(
+            "Full temporary loss, camera-only retry, retained audio and recovery export passed",
+            flush=True,
+        )
+        page.click("#clear")
+        page.click("#live")
+        page.uncheck("#camera")
+        page.check("#agree")
+        page.click("#grant")
+        page.get_by_text("Begin session", exact=True).click()
+        page.evaluate(
+            "Object.defineProperty(document,'hidden',{value:true,configurable:true}); document.dispatchEvent(new Event('visibilitychange'))"
+        )
+        assert page.is_visible("#review") and page.evaluate(
+            "testStreams.every(s=>!s.active)"
+        )
+        page.evaluate("delete document.hidden")
+        page.click("#clear")
+        page.click("#live")
+        page.uncheck("#camera")
+        page.check("#agree")
+        page.click("#grant")
+        page.get_by_text("Begin session", exact=True).click()
+        page.evaluate("testStreams.at(-1).getTracks()[0].stop()")
+        page.wait_for_selector("#review")
+        page.click("#clear")
+        page.evaluate(
+            "() => {navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('Denied','NotAllowedError')}}"
+        )
+        page.click("#live")
+        page.check("#agree")
+        page.click("#grant")
+        page.get_by_text("No available inputs", exact=True).wait_for()
+        page.click("#erase")
+        page.locator("nav [data-go=settings]").click()
+        page.check("#contrast")
+        page.check("#motion")
+        page.locator("nav [data-go=home]").click()
+        page.set_viewport_size({"width": 1093, "height": 614})
+        page.click("#start")
+        assert page.locator("#erase").bounding_box()["y"] < 500
+        assert page.evaluate("document.body.scrollWidth<=innerWidth")
+        page.click("#erase")
+        page.evaluate(
+            "() => {navigator.mediaDevices.getUserMedia=()=>{throw Error('Replay requested access')}}"
+        )
+        page.click("#import")
+        page.set_input_files("#file", str(ROOT / "samples/simulated-v01.json"))
+        page.wait_for_selector("#review")
+        assert "60.0" in page.inner_text("#summary")
+        print(
+            "Visibility interruption, lost permission, denial, high contrast, compact viewport and v0.1 replay passed",
             flush=True,
         )
         assert not errors, errors

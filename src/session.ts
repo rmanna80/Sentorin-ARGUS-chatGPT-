@@ -185,7 +185,13 @@ export class Session {
         this.references[ref][k]?.value == null
       ) {
         this.references[ref][k] = stats[k];
-        if (stats[k].value == null && this.consented?.[definitions[k][6]])
+        // A missing optional speech classifier cannot be repaired by retrying a
+        // healthy microphone. Keep its own quality and reference unavailable.
+        if (
+          k !== "voice" &&
+          stats[k].value == null &&
+          this.consented?.[definitions[k][6]]
+        )
           this.weak.push(k);
       }
     }
